@@ -1,0 +1,17 @@
+<body class="bg">
+<pre class="chroma"><code><span class="line"><span class="ln"> 1</span><span class="cl"><span class="kn">import</span> <span class="nn">std.stdio</span><span class="o">;</span>
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl">
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl"><span class="c1">/// Returns n multiplied by itself.
+</span></span></span><span class="line"><span class="ln"> 4</span><span class="cl"><span class="kt">int</span> <span class="nf">square</span><span class="o">(</span><span class="kt">int</span> <span class="n">n</span><span class="o">)</span> <span class="kd">pure</span> <span class="kd">nothrow</span>
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl"><span class="o">{</span>
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl">    <span class="k">return</span> <span class="n">n</span> <span class="o">*</span> <span class="n">n</span><span class="o">;</span>
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl"><span class="o">}</span>
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl">
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl"><span class="kt">void</span> <span class="nf">main</span><span class="o">()</span>
+</span></span><span class="line"><span class="ln">10</span><span class="cl"><span class="o">{</span>
+</span></span><span class="line"><span class="ln">11</span><span class="cl">    <span class="k">foreach</span> <span class="o">(</span><span class="n">i</span><span class="o">;</span> <span class="mi">1</span> <span class="o">..</span> <span class="mi">6</span><span class="o">)</span>
+</span></span><span class="line"><span class="ln">12</span><span class="cl">        <span class="n">writefln</span><span class="o">(</span><span class="s">&#34;Square of %d is %d&#34;</span><span class="o">,</span> <span class="n">i</span><span class="o">,</span> <span class="n">square</span><span class="o">(</span><span class="n">i</span><span class="o">));</span>
+</span></span><span class="line"><span class="ln">13</span><span class="cl"><span class="o">}</span>
+</span></span></code></pre>
+</body>
+</html>

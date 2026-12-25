@@ -1,0 +1,16 @@
+<body class="bg">
+<pre class="chroma"><code><span class="line"><span class="ln"> 1</span><span class="cl"><span class="c1">; Clear 6144 bytes of screen memory.</span>
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl">        org <span class="mh">8000h</span>
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl">screen  equ <span class="mh">4000h</span>
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl">
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl"><span class="nl">start:</span>  <span class="k">ld</span> hl<span class="p">,</span> screen
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl">        <span class="k">ld</span> de<span class="p">,</span> screen <span class="o">+</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl">        <span class="k">ld</span> bc<span class="p">,</span> <span class="mi">6143</span>
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl">        <span class="k">ld</span> <span class="p">(</span>hl<span class="p">),</span> <span class="mi">0</span>
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl">        <span class="k">ldir</span>
+</span></span><span class="line"><span class="ln">10</span><span class="cl">        <span class="k">ret</span>
+</span></span><span class="line"><span class="ln">11</span><span class="cl">
+</span></span><span class="line"><span class="ln">12</span><span class="cl"><span class="nl">title:</span>  db <span class="s">&#34;SOURCELOOK&#34;</span><span class="p">,</span> <span class="mi">0</span>
+</span></span></code></pre>
+</body>
+</html>

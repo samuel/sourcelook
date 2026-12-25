@@ -1,0 +1,9 @@
+# Package settings.
+[package]
+name = "sample"
+version = "1.0.0"
+released = 2024-01-15T09:30:00Z
+
+[limits]
+sizes = [16, 32, 64]
+strict = true

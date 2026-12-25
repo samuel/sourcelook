@@ -1,0 +1,59 @@
+# SourceLook
+
+SourceLook adds Quick Look previews with syntax highlighting to Finder on macOS, for source code that macOS
+doesn't preview itself:
+
+| Group                   | Languages |
+| ----------------------- | --------- |
+| Systems                 | Crystal (`.cr`), D (`.d`), Go (`.go`), Nim (`.nim`), Rust (`.rs`), Zig (`.zig`) |
+| Applications            | Dart (`.dart`), Julia (`.jl`), Kotlin (`.kt`), Lua (`.lua`), Scala (`.scala`) |
+| Functional              | Clojure (`.clj`), Elixir (`.ex`, `.exs`), Erlang (`.erl`), Haskell (`.hs`), OCaml (`.ml`), Scheme (`.scm`) |
+| Config and schemas      | GraphQL (`.graphql`), Nix (`.nix`), Protocol Buffers (`.proto`), Terraform (`.tf`), TOML (`.toml`) |
+| Hardware and shaders    | HLSL (`.hlsl`), SystemVerilog (`.sv`), VHDL (`.vhd`), WGSL (`.wgsl`) |
+| Assembly and retro      | Assembly (`.asm`), Z80 assembly (`.z80`), BASIC (`.bas`), COBOL (`.cob`) |
+
+Files that macOS already previews, such as C, Python, and Swift, keep their built-in preview.
+
+- Previews follow light and dark mode.
+- `.asm` files are highlighted as Z80 or x86 if the instructions clearly match one of them. Otherwise only the
+  comments are.
+- Files over 512 KB, and files that take more than 2 seconds to highlight, are shown as plain text. Only the
+  first 2 MB of a file is shown.
+- Text can't be selected, because Quick Look doesn't allow it.
+
+## Installing
+
+SourceLook is built from source on your Mac. It needs macOS 13 or later, Go, and Xcode or its command line
+tools:
+
+```sh
+go install samuelks.com/quicklook/cmd/goql@latest
+goql install samuelks.com/sourcelook
+```
+
+To update or remove it:
+
+```sh
+goql upgrade SourceLook
+goql uninstall SourceLook
+```
+
+If a file doesn't show a highlighted preview, run `goql doctor FILE` in a copy of this repository. Another app
+that previews the same file type can be used instead of SourceLook.
+
+## Developing
+
+SourceLook uses the [quicklook](https://github.com/samuel/go-quicklook) package, and
+[Chroma](https://github.com/alecthomas/chroma) for highlighting. The file types are in `quicklook.json` and their
+languages in `main.go`.
+
+```sh
+go test ./...
+go test . -update                # rewrite the expected HTML
+goql render testdata/sample.go   # save a preview without Quick Look
+goql install                     # build and install this copy
+```
+
+## License
+
+[MIT](LICENSE)

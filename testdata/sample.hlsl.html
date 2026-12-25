@@ -1,0 +1,13 @@
+<body class="bg">
+<pre class="chroma"><code><span class="line"><span class="ln">1</span><span class="cl"><span class="c1">// Square each value in a buffer.</span>
+</span></span><span class="line"><span class="ln">2</span><span class="cl"><span class="kt">RWStructuredBuffer</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span> <span class="n">Data</span> <span class="o">:</span> <span class="k">register</span><span class="p">(</span><span class="n">u0</span><span class="p">);</span>
+</span></span><span class="line"><span class="ln">3</span><span class="cl">
+</span></span><span class="line"><span class="ln">4</span><span class="cl"><span class="p">[</span><span class="nd">numthreads</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)]</span>
+</span></span><span class="line"><span class="ln">5</span><span class="cl"><span class="kt">void</span> <span class="n">main</span><span class="p">(</span><span class="kt">uint3</span> <span class="n">id</span> <span class="o">:</span> <span class="nd">SV_DispatchThreadID</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">6</span><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="ln">7</span><span class="cl">    <span class="kt">float</span> <span class="n">n</span> <span class="o">=</span> <span class="n">Data</span><span class="p">[</span><span class="n">id</span><span class="p">.</span><span class="n">x</span><span class="p">];</span>
+</span></span><span class="line"><span class="ln">8</span><span class="cl">    <span class="n">Data</span><span class="p">[</span><span class="n">id</span><span class="p">.</span><span class="n">x</span><span class="p">]</span> <span class="o">=</span> <span class="n">n</span> <span class="o">*</span> <span class="n">n</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">9</span><span class="cl"><span class="p">}</span>
+</span></span></code></pre>
+</body>
+</html>

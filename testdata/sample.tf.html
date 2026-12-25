@@ -1,0 +1,17 @@
+<body class="bg">
+<pre class="chroma"><code><span class="line"><span class="ln"> 1</span><span class="cl"><span class="c1"># A bucket for logs.
+</span></span></span><span class="line"><span class="ln"> 2</span><span class="cl"><span class="kr">variable</span> <span class="s2">&#34;name&#34;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl">  <span class="nx">type</span>    <span class="o">=</span> <span class="nx">string</span>
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl">  <span class="nx">default</span> <span class="o">=</span> <span class="s2">&#34;sample&#34;</span>
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl">
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl"><span class="kr">resource</span> <span class="s2">&#34;aws_s3_bucket&#34;</span> <span class="s2">&#34;logs&#34;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl">  <span class="nx">bucket</span> <span class="o">=</span> <span class="s2">&#34;</span><span class="si">${</span><span class="nb">var</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span><span class="s2">-logs&#34;</span>
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl">
+</span></span><span class="line"><span class="ln">10</span><span class="cl">  <span class="nx">tags</span> <span class="o">=</span> <span class="p">{</span>
+</span></span><span class="line"><span class="ln">11</span><span class="cl">    <span class="nx">Public</span> <span class="o">=</span> <span class="kc">false</span>
+</span></span><span class="line"><span class="ln">12</span><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="ln">13</span><span class="cl"><span class="p">}</span>
+</span></span></code></pre>
+</body>
+</html>

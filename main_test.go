@@ -1,0 +1,231 @@
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"flag"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/alecthomas/chroma/v2"
+	"samuelks.com/quicklook"
+)
+
+var update = flag.Bool("update", false, "update the expected HTML")
+
+const goType = "com.descolada.sourcelook.go"
+
+func writeFile(t *testing.T, name, content string) string {
+	t.Helper()
+	path := filepath.Join(t.TempDir(), name)
+	if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	return path
+}
+
+func render(t *testing.T, path, contentType string) *quicklook.DataPreview {
+	t.Helper()
+	p, err := quicklook.Render(t.Context(), path, contentType)
+	if err != nil {
+		t.Fatal(err)
+	}
+	d, ok := p.(*quicklook.DataPreview)
+	if !ok {
+		t.Fatalf("got %T, want *quicklook.DataPreview", p)
+	}
+	return d
+}
+
+func TestPreview(t *testing.T) {
+	for _, test := range []struct{ file, contentType, title, code string }{
+		{"sample.go", "com.descolada.sourcelook.go", "Go, 14 lines, sample.go", `<span class="kn">package</span>`},
+		{"sample.rs", "com.descolada.sourcelook.rust", "Rust, 10 lines, sample.rs", `<span class="k">fn</span>`},
+		{"sample.asm", "com.descolada.sourcelook.assembly", "Z80 Assembly, 12 lines, sample.asm", `<span class="k">ldir</span>`},
+		{"sample.toml", "public.toml", "TOML, 9 lines, sample.toml", `<span class="kc">true</span>`},
+		{"sample.z80", "com.descolada.sourcelook.z80", "Z80 Assembly, 4 lines, sample.z80", `<span class="k">ld</span>`},
+	} {
+		t.Run(test.file, func(t *testing.T) {
+			p := render(t, filepath.Join("testdata", test.file), test.contentType)
+			if p.Title != test.title {
+				t.Errorf("title is %q, want %q", p.Title, test.title)
+			}
+			if !strings.Contains(string(p.Data), test.code) {
+				t.Errorf("preview doesn't contain %s", test.code)
+			}
+		})
+	}
+}
+
+func TestEscape(t *testing.T) {
+	const text = "// </pre><script>alert(1)</script> &amp;"
+	for name, content := range map[string]string{
+		"highlighted": text,
+		"plain":       text + strings.Repeat("a", maxHighlighted),
+	} {
+		t.Run(name, func(t *testing.T) {
+			p := render(t, writeFile(t, "<script>&amp;.go", content), goType)
+			html := string(p.Data)
+			if strings.Contains(html, "<script") {
+				t.Error("preview contains an unescaped tag")
+			}
+			for _, want := range []string{
+				"&lt;/pre&gt;&lt;script&gt;alert(1)&lt;/script&gt; &amp;amp;",
+				"&lt;script&gt;&amp;amp;.go</title>",
+			} {
+				if !strings.Contains(html, want) {
+					t.Errorf("preview doesn't contain %s", want)
+				}
+			}
+			if !strings.HasSuffix(p.Title, "<script>&amp;.go") {
+				t.Errorf("title is %q", p.Title)
+			}
+		})
+	}
+}
+
+// The themes have rules for different tokens, so a rule that applies in both modes can make text unreadable.
+func TestThemesAreSeparate(t *testing.T) {
+	html := string(render(t, "testdata/sample.go", "com.descolada.sourcelook.go").Data)
+	light := strings.Index(html, "@media (prefers-color-scheme: light)")
+	dark := strings.Index(html, "@media (prefers-color-scheme: dark)")
+	first := strings.Index(html, ".chroma .k {")
+	if light < 0 || first < light || dark < first {
+		t.Errorf("light rules at %d aren't between the media queries at %d and %d", first, light, dark)
+	}
+}
+
+func TestManifest(t *testing.T) {
+	b, err := os.ReadFile("quicklook.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var manifest struct {
+		Types []struct {
+			ID         string
+			Extensions []string
+		}
+	}
+	if err := json.Unmarshal(b, &manifest); err != nil {
+		t.Fatal(err)
+	}
+	types := make(map[string]bool)
+	extensions := make(map[string]bool)
+	for _, typ := range manifest.Types {
+		types[typ.ID] = true
+		if _, ok := languages[typ.ID]; !ok {
+			t.Errorf("%s has no language", typ.ID)
+		}
+		for _, ext := range typ.Extensions {
+			if extensions[ext] {
+				t.Errorf(".%s is declared twice", ext)
+			}
+			extensions[ext] = true
+			p := render(t, "testdata/sample."+ext, typ.ID)
+			checkGolden(t, p.Data, "testdata/sample."+ext+".html")
+		}
+	}
+	for id := range languages {
+		if !types[id] {
+			t.Errorf("%s isn't in quicklook.json", id)
+		}
+	}
+	samples, err := filepath.Glob("testdata/sample.*")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, path := range samples {
+		path = strings.TrimSuffix(path, ".html")
+		if ext := strings.TrimPrefix(filepath.Ext(path), "."); !extensions[ext] {
+			t.Errorf("%s has an extension that isn't in quicklook.json", path)
+		}
+	}
+}
+
+// checkGolden compares the body of a page, which has everything that depends on the file except the title.
+func checkGolden(t *testing.T, page []byte, path string) {
+	t.Helper()
+	i := bytes.Index(page, []byte("<body"))
+	if i < 0 {
+		t.Fatalf("%s: page has no body", path)
+	}
+	got := page[i:]
+	if *update {
+		if err := os.WriteFile(path, got, 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	want, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(got, want) {
+		t.Errorf("HTML differs from %s, run go test . -update and review the changes. Got:\n%s", path, got)
+	}
+}
+
+func TestLexers(t *testing.T) {
+	for id, lang := range languages {
+		if _, err := lang.newLexer(); err != nil {
+			t.Errorf("%s: %v", id, err)
+		}
+	}
+}
+
+func TestDetectAssembly(t *testing.T) {
+	for _, test := range []struct{ name, src, want string }{
+		{"Z80", "loop:\tld a, (hl)\n\tinc hl\n\tdjnz loop\n", "Z80 Assembly"},
+		{"Z80 with CRLF", "start\r\n\tLDIR\r\n\tret\r\n", "Z80 Assembly"},
+		{"Game Boy", "\tld [hl+], a\n\tld a, [rLY]\n", "Z80 Assembly"},
+		{"x86", "section .text\n_start:\n\tmov eax, 1\n\txor ebx, ebx\n\tint 0x80\n", "x86 Assembly"},
+		{"x86-64", "main:\tpush rbp\n\tlea rdi, [rel msg]\n\tcall puts\n", "x86 Assembly"},
+		{"DOS", "\tMOV AX, @DATA\n\tMOV DS, AX\n", "x86 Assembly"},
+		{"6502", "\tlda #$00\n\tsta $d020\n\trts\n", "Assembly"},
+		{"AVR", "\tldi r16, 0xff\n\tout DDRB, r16\n\tld r17, X+\n\tpush r16\n", "Assembly"},
+		{"68000", "\tmove.l d0, a1\n\tlea table(pc), a0\n\trts\n", "Assembly"},
+		{"ARM", "\tldr r0, [r1]\n\tpush {r4, lr}\n\tbx lr\n", "Assembly"},
+		{"comment", "; mov eax, ebx\n; ld a, b\n", "Assembly"},
+		{"string", "\tdb \"add ax to bx\"\n", "Assembly"},
+		{"empty", "", "Assembly"},
+	} {
+		if got := detectAssembly(test.src).name; got != test.want {
+			t.Errorf("%s is detected as %s, want %s", test.name, got, test.want)
+		}
+	}
+}
+
+func TestAssemblyTokens(t *testing.T) {
+	for _, test := range []struct {
+		lang language
+		src  string
+		want []string
+	}{
+		{z80, "ld bc, counter", []string{"k:ld", "p:,"}},
+		{z80, "jp nz, printloop", []string{"k:jp", "k:nz", "p:,"}},
+		{x86, "mov eax, csum", []string{"nf:mov", "nb:eax", "p:,", "nv:csum"}},
+		{x86, "cpuid", []string{"nf:cpuid"}},
+		{language{}, `lda #';' ; load`, []string{"c1:; load"}},
+		{language{}, `db "a;b" ; text`, []string{"c1:; text"}},
+	} {
+		lexer, err := test.lang.newLexer()
+		if err != nil {
+			t.Fatal(err)
+		}
+		tokens, err := lexer.Tokenise(nil, test.src)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var got []string
+		for _, token := range tokens.Tokens() {
+			if class := chroma.StandardTypes[token.Type]; class != "" {
+				got = append(got, class+":"+token.Value)
+			}
+		}
+		if !slices.Equal(got, test.want) {
+			t.Errorf("tokens of %q are %q, want %q", test.src, got, test.want)
+		}
+	}
+}

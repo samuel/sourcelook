@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package sample;
+
+// A number and its square.
+message Square {
+  int32 number = 1;
+  int64 square = 2;
+}
+
+service Squares {
+  rpc Get(Square) returns (Square);
+}

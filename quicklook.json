@@ -1,0 +1,447 @@
+{
+  "name": "SourceLook",
+  "bundleID": "com.descolada.SourceLook",
+  "version": "1.0.0",
+  "minimumOS": "13.0",
+  "types": [
+    {
+      "id": "com.descolada.sourcelook.assembly",
+      "declare": "imported",
+      "description": "Assembly source",
+      "extensions": [
+        "asm"
+      ],
+      "conformsTo": [
+        "public.assembly-source"
+      ],
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.basic",
+      "declare": "imported",
+      "description": "BASIC source",
+      "extensions": [
+        "bas"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.clojure",
+      "declare": "imported",
+      "description": "Clojure source",
+      "extensions": [
+        "clj"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://clojure.org",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.cobol",
+      "declare": "imported",
+      "description": "COBOL source",
+      "extensions": [
+        "cob"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.crystal",
+      "declare": "imported",
+      "description": "Crystal source",
+      "extensions": [
+        "cr"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://crystal-lang.org",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.d",
+      "declare": "imported",
+      "description": "D source",
+      "extensions": [
+        "d"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://dlang.org",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.dart",
+      "declare": "imported",
+      "description": "Dart source",
+      "extensions": [
+        "dart"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://dart.dev",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.elixir",
+      "declare": "imported",
+      "description": "Elixir source",
+      "extensions": [
+        "ex",
+        "exs"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://elixir-lang.org",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.erlang",
+      "declare": "imported",
+      "description": "Erlang source",
+      "extensions": [
+        "erl"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://www.erlang.org",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.go",
+      "declare": "imported",
+      "description": "Go source",
+      "extensions": [
+        "go"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://go.dev/ref/spec",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.graphql",
+      "declare": "imported",
+      "description": "GraphQL document",
+      "extensions": [
+        "graphql"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://graphql.org",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.haskell",
+      "declare": "imported",
+      "description": "Haskell source",
+      "extensions": [
+        "hs"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://www.haskell.org",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.hlsl",
+      "declare": "imported",
+      "description": "HLSL shader source",
+      "extensions": [
+        "hlsl"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://learn.microsoft.com/windows/win32/direct3dhlsl/dx-graphics-hlsl",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.julia",
+      "declare": "imported",
+      "description": "Julia source",
+      "extensions": [
+        "jl"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://julialang.org",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.kotlin",
+      "declare": "imported",
+      "description": "Kotlin source",
+      "extensions": [
+        "kt"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://kotlinlang.org",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.lua",
+      "declare": "imported",
+      "description": "Lua source",
+      "extensions": [
+        "lua"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://www.lua.org",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.nim",
+      "declare": "imported",
+      "description": "Nim source",
+      "extensions": [
+        "nim"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://nim-lang.org",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.nix",
+      "declare": "imported",
+      "description": "Nix expression",
+      "extensions": [
+        "nix"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://nixos.org",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.ocaml",
+      "declare": "imported",
+      "description": "OCaml source",
+      "extensions": [
+        "ml"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://ocaml.org",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.protobuf",
+      "declare": "imported",
+      "description": "Protocol Buffers definition",
+      "extensions": [
+        "proto"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://protobuf.dev",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.rust",
+      "declare": "imported",
+      "description": "Rust source",
+      "extensions": [
+        "rs"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://doc.rust-lang.org/reference/",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.scala",
+      "declare": "imported",
+      "description": "Scala source",
+      "extensions": [
+        "scala"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://www.scala-lang.org",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.scheme",
+      "declare": "imported",
+      "description": "Scheme source",
+      "extensions": [
+        "scm"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://www.scheme.org",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.systemverilog",
+      "declare": "imported",
+      "description": "SystemVerilog source",
+      "extensions": [
+        "sv"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.terraform",
+      "declare": "imported",
+      "description": "Terraform configuration",
+      "extensions": [
+        "tf"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://developer.hashicorp.com/terraform/language",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.toml",
+      "declare": "imported",
+      "description": "TOML document",
+      "extensions": [
+        "toml"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://toml.io",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.vhdl",
+      "declare": "imported",
+      "description": "VHDL source",
+      "extensions": [
+        "vhd"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.wgsl",
+      "declare": "imported",
+      "description": "WGSL shader source",
+      "extensions": [
+        "wgsl"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://www.w3.org/TR/WGSL/",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.zig",
+      "declare": "imported",
+      "description": "Zig source",
+      "extensions": [
+        "zig"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://ziglang.org",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.z80",
+      "declare": "imported",
+      "description": "Z80 assembly source",
+      "extensions": [
+        "z80"
+      ],
+      "conformsTo": [
+        "public.assembly-source"
+      ],
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.microsoft.hlsl",
+      "declare": "none",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "org.lua.lua",
+      "declare": "none",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "public.protobuf-source",
+      "declare": "none",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "public.toml",
+      "declare": "none",
+      "preview": true,
+      "thumbnail": false
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+"A number and its square."
+type Square {
+  number: Int!
+  square: Int!
+}
+
+type Query {
+  # Up to 100 squares.
+  squares(first: Int = 5): [Square!]!
+}
