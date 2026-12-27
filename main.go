@@ -45,6 +45,12 @@ var languages = map[string]language{
 	"public.toml":            {name: "TOML", lexer: "TOML"},
 }
 
+var (
+	textSize    = quicklook.ChoiceSetting("text-size", "Text size", "12", "10", "12", "14", "16", "20")
+	wrapLines   = quicklook.SwitchSetting("wrap", "Wrap long lines", true)
+	lineNumbers = quicklook.SwitchSetting("line-numbers", "Show line numbers", true)
+)
+
 func init() {
 	// Only the start of a large file is read.
 	quicklook.SetLimits(quicklook.Limits{FileSize: -1})

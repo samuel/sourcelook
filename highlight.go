@@ -69,10 +69,14 @@ func preview(ctx context.Context, req *quicklook.Request) (quicklook.Preview, er
 	}
 	var b bytes.Buffer
 	if err := previewTemplate.Execute(&b, struct {
-		Title, Notice string
-		Light, Dark   template.CSS
-		Code          template.HTML
-	}{title, notice, sheets[0], sheets[1], code}); err != nil {
+		Title, Notice     string
+		Light, Dark       template.CSS
+		TextSize          string // in pixels
+		Wrap, LineNumbers bool
+		Code              template.HTML
+	}{
+		title, notice, sheets[0], sheets[1], textSize.Value(ctx), wrapLines.Value(ctx), lineNumbers.Value(ctx), code,
+	}); err != nil {
 		return nil, err
 	}
 	return &quicklook.DataPreview{

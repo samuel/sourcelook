@@ -2,7 +2,7 @@
   "name": "SourceLook",
   "bundleID": "com.descolada.SourceLook",
   "version": "1.0.0",
-  "minimumOS": "13.0",
+  "minimumOS": "15.0",
   "types": [
     {
       "id": "com.descolada.sourcelook.assembly",

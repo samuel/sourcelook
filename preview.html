@@ -12,10 +12,11 @@
 {{.Dark}}
 }
 body { margin: 0; }
-.chroma { font: 12px/1.5 ui-monospace, Menlo, monospace; margin: 0; padding: 12px; }
+.chroma { font: {{.TextSize}}px/1.5 ui-monospace, Menlo, monospace; margin: 0; padding: 12px; }
 .chroma code { font: inherit; }
-.chroma .cl { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
-.chroma .ln { flex-shrink: 0; }
+{{if .Wrap}}.chroma .cl { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+{{else}}.chroma { box-sizing: border-box; min-width: 100%; width: max-content; }
+{{end}}.chroma .ln { {{if .LineNumbers}}flex-shrink: 0;{{else}}display: none;{{end}} }
 .chroma .err { color: inherit; background: none; }
 .notice { font: 12px -apple-system, sans-serif; color: gray; margin: 0; padding: 0 12px 12px; }
 </style>

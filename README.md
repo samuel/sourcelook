@@ -23,7 +23,7 @@ Files that macOS already previews, such as C, Python, and Swift, keep their buil
 
 ## Installing
 
-SourceLook is built from source on your Mac. It needs macOS 13 or later, Go, and Xcode or its command line
+SourceLook is built from source on your Mac. It needs macOS 15 or later, Go, and Xcode or its command line
 tools:
 
 ```sh
@@ -31,12 +31,29 @@ go install samuelks.com/quicklook/cmd/goql@latest
 goql install samuelks.com/sourcelook
 ```
 
+If the shell can't find `goql`, add Go's directory for programs to your `PATH`, which is usually `~/go/bin`.
+
 To update or remove it:
 
 ```sh
 goql upgrade SourceLook
 goql uninstall SourceLook
 ```
+
+## Settings
+
+To change how previews look, open SourceLook from `~/Applications`, or use `goql`:
+
+```sh
+goql settings SourceLook                # show the settings
+goql settings SourceLook text-size 14   # change one
+```
+
+- `text-size`: `10`, `12`, `14`, `16`, or `20` pixels.
+- `wrap`: wrap long lines (`on`), or scroll sideways to see the rest (`off`).
+- `line-numbers`: `on` or `off`.
+
+## Troubleshooting
 
 If a file doesn't show a highlighted preview, run `goql doctor FILE` in a copy of this repository. Another app
 that previews the same file type can be used instead of SourceLook.

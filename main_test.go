@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"flag"
 	"os"
@@ -84,6 +85,31 @@ func TestEscape(t *testing.T) {
 				t.Errorf("title is %q", p.Title)
 			}
 		})
+	}
+}
+
+func TestSettings(t *testing.T) {
+	page := func(ctx context.Context) string {
+		t.Helper()
+		p, err := quicklook.Render(ctx, "testdata/sample.go", goType)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return string(p.(*quicklook.DataPreview).Data)
+	}
+	const wrapped, hidden = "white-space: pre-wrap", ".chroma .ln { display: none; }"
+	html := page(t.Context())
+	if !strings.Contains(html, "font: 12px/1.5") || !strings.Contains(html, wrapped) || strings.Contains(html, hidden) {
+		t.Error("the defaults are wrong")
+	}
+	if html := page(textSize.With(t.Context(), "20")); !strings.Contains(html, "font: 20px/1.5") {
+		t.Error("the text size didn't change")
+	}
+	if html := page(wrapLines.With(t.Context(), false)); strings.Contains(html, wrapped) {
+		t.Error("lines are wrapped")
+	}
+	if html := page(lineNumbers.With(t.Context(), false)); !strings.Contains(html, hidden) {
+		t.Error("line numbers are shown")
 	}
 }
 
