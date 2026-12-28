@@ -238,6 +238,22 @@ func TestDetectAssembly(t *testing.T) {
 	}
 }
 
+func TestCommentMarker(t *testing.T) {
+	for _, test := range []struct{ name, src, want string }{
+		{"MIPS", "main:\tli $v0, 4\t# print\n\tsyscall\n", hashComments},
+		{"lines", "#\n# text\n#\n\tnop\n", hashComments},
+		{"semicolons", "; # text\n\tmov a, #1 ; # text\n", ""},
+		{"immediate", "\tmov r0, #1\n\tmov r1, #'#'\n", ""},
+		{"preprocessor", "#include \"a.inc\"\n#macro b()\n#endmacro\n", ""},
+		{"none", "\tnop\n", ""},
+	} {
+		lang := detectAssembly("", test.src)
+		if lang.name != "Assembly" || lang.lexer != test.want {
+			t.Errorf("%s is detected as %q with lexer %q, want lexer %q", test.name, lang.name, lang.lexer, test.want)
+		}
+	}
+}
+
 func TestDetectConfig(t *testing.T) {
 	for _, test := range []struct{ name, src, title, code string }{
 		{"a.toml", "[a]\nb = true\n", "TOML, 2 lines, a.toml", `<span class="kc">true</span>`},
@@ -280,6 +296,9 @@ func TestAssemblyTokens(t *testing.T) {
 		{mos6502, "\tdb \"a;b\", 'c'\nldaa\tldax", []string{"nb:db", `s:"a;b"`, "p:,", "s:'c'", "nl:ldaa"}},
 		{language{}, `lda #';' ; load`, []string{"c1:; load"}},
 		{language{}, `db "a;b" ; text`, []string{"c1:; text"}},
+		{language{}, "* text\n*=$c000\n\tmul 2*3 // text", []string{"c1:* text", "c1:// text"}},
+		{language{}, "/* a\n; b */ mov #1", []string{"cm:/* a\n; b */"}},
+		{language{lexer: hashComments}, "#include <a>\n# b\nla $a0, \"#\" ; #c", []string{"c1:# b", "c1:#c"}},
 	} {
 		lexer, err := test.lang.newLexer()
 		if err != nil {

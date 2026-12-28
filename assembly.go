@@ -17,9 +17,13 @@ var (
 	chip8 = language{name: "CHIP-8 Assembly"}
 )
 
+// hashComments is the name of a lexer that only highlights comments that start with a number sign.
+const hashComments = "Number sign comments"
+
 // ownLexers are the lexers that Chroma doesn't have.
 var ownLexers = map[string]chroma.Lexer{
-	"": commentLexer,
+	"":           newCommentLexer(";"),
+	hashComments: newCommentLexer("#"),
 	"6502": newAssemblyLexer("6502",
 		// The 65C02 and 65816 have the same instructions and more.
 		`adc|and|asl|bcc|bcs|beq|bit|bmi|bne|bpl|bra|brk|brl|bvc|bvs|clc|cld|cli|clv|cmp|cop|cpx|cpy|dec|dex|dey|`+
@@ -29,15 +33,25 @@ var ownLexers = map[string]chroma.Lexer{
 		`a|x|y|s`),
 }
 
-var commentLexer = chroma.MustNewLexer(&chroma.Config{Name: "Comments"}, func() chroma.Rules {
-	return chroma.Rules{
-		"root": {
-			{Pattern: `;[^\n]*`, Type: chroma.CommentSingle},
-			{Pattern: `"[^"\n]*"|'[^\n]'`, Type: chroma.Text},
-			{Pattern: `[^;"'\n]+|.|\n`, Type: chroma.Text},
-		},
-	}
-})
+// newCommentLexer returns a lexer that only highlights comments, for assembly source of an unknown processor.
+// Comments start with the marker, two slashes, or an asterisk in the first column.
+func newCommentLexer(marker string) chroma.Lexer {
+	return chroma.MustNewLexer(&chroma.Config{Name: "Comments"}, func() chroma.Rules {
+		return chroma.Rules{
+			"root": {
+				{Pattern: `^[ \t]*` + preprocessor, Type: chroma.Text},
+				{Pattern: `^\*(?![ \t]*=)[^\n]*`, Type: chroma.CommentSingle}, // "* = $C000" sets the address
+				{Pattern: `(?:` + marker + `|//)[^\n]*`, Type: chroma.CommentSingle},
+				{Pattern: `/\*(?:.|\n)*?\*/`, Type: chroma.CommentMultiline},
+				{Pattern: `"(?:\\.|[^"\\\n])*"|"[^"\n]*"|'\\?[^\n]'`, Type: chroma.Text},
+				{Pattern: `[^;#/"'\n]+|.|\n`, Type: chroma.Text},
+			},
+		}
+	})
+}
+
+// preprocessor matches a directive of the C preprocessor.
+const preprocessor = `#(?:define|elif|else|endif|error|if|ifdef|ifndef|include|line|pragma|undef|warning)\b`
 
 // directives are common to many assemblers. Those that start with a period or an exclamation mark can have any
 // name when they're indented.
@@ -156,6 +170,13 @@ var (
 	listingRE = regexp.MustCompile(`(?im)` + listingPrefix)
 )
 
+// A number sign can also start an immediate value, such as "#1", or a directive, such as "#include". Those don't
+// have a space after it.
+var (
+	hashCommentRE = regexp.MustCompile(`(?m)^(?:[^"'\n]*[ \t])?#+(?:[ \t]|$)`)
+	semicolonRE   = regexp.MustCompile(`(?m)^(?:[^"'\n]*[ \t])?;`)
+)
+
 const (
 	z80Common = `ld[ \t]+(?:[(\[]|(?:[abcdehl]|hl|bc|de|sp|ix|iy)[ \t]*,|[ir][ \t]*,[ \t]*a\b)|` +
 		`(?:push|pop)[ \t]+(?:af|bc|de|hl|ix|iy)\b|(?:ldir|lddr|cpir|exx)[ \t]*(?:;|$)`
@@ -223,7 +244,11 @@ func detectProcessor(src string) language {
 	case mos6502Lines > 4*max(z80Lines, x86Lines, otherLines):
 		return mos6502
 	}
-	return language{name: "Assembly"}
+	lang := language{name: "Assembly"}
+	if countLines(hashCommentRE, src) > countLines(semicolonRE, src) {
+		lang.lexer = hashComments
+	}
+	return lang
 }
 
 func countLines(re *regexp.Regexp, src string) int {

@@ -12,7 +12,7 @@ import (
 // language is a language that a file can be highlighted as.
 type language struct {
 	name  string // shown in the title
-	lexer string // name of a lexer in ownLexers or Chroma, or empty to only highlight comments that start with a semicolon
+	lexer string // name of a lexer in ownLexers or Chroma, or empty to only highlight comments
 	// listing is whether lines start with an address and machine code, as in a disassembly.
 	listing bool
 	// detect returns the language of a file whose type doesn't determine it. It's optional.
