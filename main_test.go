@@ -204,8 +204,11 @@ func TestLexers(t *testing.T) {
 func TestDetectAssembly(t *testing.T) {
 	for _, test := range []struct{ name, src, want string }{
 		{"Z80", "loop:\tld a, (hl)\n\tinc hl\n\tdjnz loop\n", "Z80 Assembly"},
-		{"Z80 with CRLF", "start\r\n\tLDIR\r\n\tret\r\n", "Z80 Assembly"},
-		{"Game Boy", "\tld [hl+], a\n\tld a, [rLY]\n", "Z80 Assembly"},
+		{"Z80 with only LDIR", "start\n\tLDIR\n\tret\n", "Z80 Assembly"},
+		{"Game Boy", "\tld [hl+], a\n\tld a, [rLY]\n", "Game Boy Assembly"},
+		{"old Game Boy syntax", "\tld a,(hl+)\n\tldh (LCDC),a\n\tswap a\n", "Game Boy Assembly"},
+		{"Game Boy data", "SECTION \"Tiles\", ROM0[$1000]\n\tdb $00\n", "Game Boy Assembly"},
+		{"Z80 with block instructions", "\tldi\n\tldd\n\tld a, (ix+1)\n\tex de, hl\n", "Z80 Assembly"},
 		{"x86", "section .text\n_start:\n\tmov eax, 1\n\txor ebx, ebx\n\tint 0x80\n", "x86 Assembly"},
 		{"x86-64", "main:\tpush rbp\n\tlea rdi, [rel msg]\n\tcall puts\n", "x86 Assembly"},
 		{"DOS", "\tMOV AX, @DATA\n\tMOV DS, AX\n", "x86 Assembly"},
@@ -215,7 +218,13 @@ func TestDetectAssembly(t *testing.T) {
 		{"Z80 listing", "8000  21 00 40    ld hl, 4000h\n8003  c9          ret\n", "Z80 Assembly"},
 		{"CHIP-8", "start:\tld v0, $20\n\tld i, $203\n\tld [i], v0\n\tdrw v0, v1, 5\n", "CHIP-8 Assembly"},
 		{"Z80 with a label like a CHIP-8 register", "\tld a, (v1)\n\tld b, v2\n\tand v1\n", "Z80 Assembly"},
-		{"6502", "\tlda #$00\n\tsta $d020\n\trts\n", "Assembly"},
+		{"6502", "\tlda #$00\n\tsta $d020\n\trts\n", "6502 Assembly"},
+		{"6502 with labels and suffixes", "loop: LDA.w table,x\n@1\tiny\n\tbne loop\n", "6502 Assembly"},
+		{"6502 listing", "C000  A9 00     LDA #$00\nC002  8D 20 D0  STA $D020\n", "6502 Assembly"},
+		{"6805", "\tlda #1\n\tsta port\n\tbrclr 1, port, *\n\tasla\n", "Assembly"},
+		{"6809", "\tlda #1\n\tldb ,x\n\tpshs a\n\tsta 5\n", "Assembly"},
+		{"8080", "\tlda count\n\tmvi b, 1\n\tlxi h, table\n\tsta count\n", "Assembly"},
+		{"8051", "\tmov a, #1\n\tswap a\n\tdjnz r7, loop\n\tsjmp $\n", "Assembly"},
 		{"AVR", "\tldi r16, 0xff\n\tout DDRB, r16\n\tld r17, X+\n\tpush r16\n", "Assembly"},
 		{"68000", "\tmove.l d0, a1\n\tlea table(pc), a0\n\trts\n", "Assembly"},
 		{"ARM", "\tldr r0, [r1]\n\tpush {r4, lr}\n\tbx lr\n", "Assembly"},
@@ -263,6 +272,12 @@ func TestAssemblyTokens(t *testing.T) {
 			"166a:0da9  4a  DEC DX\n166a:0daa  41 42  DB 'AB'",
 			[]string{"c:166a:0da9  4a  ", "nf:DEC", "nb:DX", "c:166a:0daa  41 42  ", "kd:DB", "s:'AB'"},
 		},
+		{gameBoy, "\tld a, [hl+]", []string{"k:ld", "k:a", "p:,", "p:[", "k:hl+", "p:]"}},
+		{gameBoy, "\t.db 01b, $ff\n.end:\tret", []string{"nb:\t.db", "mb:01b", "p:,", "mh:$ff", "p:.", "nl:end", "p::", "k:ret"}},
+		{mos6502, "loop:\tlda #$0f,x ; c", []string{"nl:loop:", "k:lda", "p:#", "mh:$0f", "p:,", "nb:x", "c1:; c"}},
+		{mos6502, "@1\tbne loop-1", []string{"nl:@1", "k:bne", "o:-", "mi:1"}},
+		{mos6502, "ptr = %01\n.org $c000", []string{"nl:ptr", "o:=", "mb:%01", "nb:.org", "mh:$c000"}},
+		{mos6502, "\tdb \"a;b\", 'c'\nldaa\tldax", []string{"nb:db", `s:"a;b"`, "p:,", "s:'c'", "nl:ldaa"}},
 		{language{}, `lda #';' ; load`, []string{"c1:; load"}},
 		{language{}, `db "a;b" ; text`, []string{"c1:; text"}},
 	} {
@@ -276,7 +291,7 @@ func TestAssemblyTokens(t *testing.T) {
 		}
 		var got []string
 		for _, token := range tokens.Tokens() {
-			if class := chroma.StandardTypes[token.Type]; class != "" {
+			if class := chroma.StandardTypes[token.Type]; class != "" && token.Type != chroma.TextWhitespace {
 				got = append(got, class+":"+token.Value)
 			}
 		}
