@@ -1,0 +1,15 @@
+"""A person with an account."""
+type User @key(fields: "id") {
+  id: ID!
+  name: String!
+  role: Role = MEMBER
+}
+
+enum Role {
+  ADMIN
+  MEMBER
+}
+
+extend type Query {
+  user(id: ID!): User # null if there's none
+}

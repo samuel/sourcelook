@@ -1,0 +1,14 @@
+; Draw a sprite and wait for a key.
+start:
+    cls
+    ld i, sprite
+    ld v0, #1C
+    ld v1, 12
+    drw v0, v1, 5
+    ld v2, k
+    se v2, #0F
+    jp start
+    exit
+
+sprite:
+    db #F0, #90, #90, #90, #F0

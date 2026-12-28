@@ -1,0 +1,19 @@
+<body class="bg">
+<pre class="chroma"><code><span class="line"><span class="ln"> 1</span><span class="cl"><span class="cp">#ifndef COMMON_HLSLI</span>
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl"><span class="cp">#define COMMON_HLSLI</span>
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl">
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl"><span class="k">cbuffer</span> <span class="n">Camera</span> <span class="o">:</span> <span class="k">register</span><span class="p">(</span><span class="n">b0</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl">    <span class="kt">float4x4</span> <span class="n">viewProjection</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl"><span class="p">};</span>
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl">
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl"><span class="c1">// Convert a color from sRGB to linear.</span>
+</span></span><span class="line"><span class="ln">10</span><span class="cl"><span class="kt">float3</span> <span class="n">ToLinear</span><span class="p">(</span><span class="kt">float3</span> <span class="n">color</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">11</span><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="ln">12</span><span class="cl">    <span class="k">return</span> <span class="nb">pow</span><span class="p">(</span><span class="nb">saturate</span><span class="p">(</span><span class="n">color</span><span class="p">),</span> <span class="mf">2.2</span><span class="p">);</span>
+</span></span><span class="line"><span class="ln">13</span><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="ln">14</span><span class="cl">
+</span></span><span class="line"><span class="ln">15</span><span class="cl"><span class="cp">#endif</span>
+</span></span></code></pre>
+</body>
+</html>

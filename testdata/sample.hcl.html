@@ -1,0 +1,14 @@
+<body class="bg">
+<pre class="chroma"><code><span class="line"><span class="ln"> 1</span><span class="cl"><span class="c1"># Read secrets of one application.
+</span></span></span><span class="line"><span class="ln"> 2</span><span class="cl"><span class="k">path</span> <span class="s2">&#34;secret/data/app/*&#34;</span> {
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl"><span class="n">  capabilities</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&#34;read&#34;, &#34;list&#34;</span><span class="p">]</span>
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl">}
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl">
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl"><span class="k">listener</span> <span class="s2">&#34;tcp&#34;</span> {
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl"><span class="n">  address</span>     <span class="o">=</span> <span class="s2">&#34;127.0.0.1:8200&#34;</span>
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl"><span class="n">  tls_disable</span> <span class="o">=</span> <span class="kt">true</span>
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl"><span class="n">  max_size</span>    <span class="o">=</span> <span class="m">1024</span> <span class="err">*</span> <span class="m">32</span>
+</span></span><span class="line"><span class="ln">10</span><span class="cl">}
+</span></span></code></pre>
+</body>
+</html>

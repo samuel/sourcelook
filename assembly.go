@@ -44,6 +44,7 @@ var ownLexers = map[string]chroma.Lexer{
 		instructions: `add|and|audio|call|cls|drw|exit|high|jp|ld|low|or|plane|ret|rnd|sc[dlru]|se|shl|shr|sknp|skp|sne|` +
 			`sub|subn|sys|xor`,
 		registers:  `v[0-9a-f]|[bfikr]|[dhs][tf]`,
+		number:     `#[0-9a-f]+`,
 		directives: dottedDirectives,
 		comment:    `;|//`,
 	}),
@@ -148,11 +149,16 @@ type assemblySyntax struct {
 	registers    string
 	directives   string // in addition to the common ones
 	comment      string // start of a comment
+	number       string // hexadecimal numbers that the other processors don't have, optional
 }
 
 // newAssemblyLexer returns a lexer for assembly source, where a line has an optional label, an instruction or
 // directive, and operands.
 func newAssemblyLexer(syntax assemblySyntax) chroma.Lexer {
+	number := `(?:\$|0x)[0-9a-f]+|[0-9][0-9a-f]*h(?!\w)|h'[0-9a-f]*'`
+	if syntax.number != "" {
+		number += `|` + syntax.number
+	}
 	const symbol = `(?:[.@!]\w|[A-Za-z_?])[\w?]*`
 	directive := directives
 	if syntax.directives != "" {
@@ -182,7 +188,7 @@ func newAssemblyLexer(syntax assemblySyntax) chroma.Lexer {
 				{Pattern: `(?:` + syntax.registers + `)(?![\w'])`, Type: chroma.NameBuiltin},
 				{Pattern: `"(?:\\.|[^"\\\n])*"|"[^"\n]*"?`, Type: chroma.LiteralString},
 				{Pattern: `'\\?[^\n]'|'[^'\n]*'|'[^\n]`, Type: chroma.LiteralString},
-				{Pattern: `(?:\$|0x)[0-9a-f]+|[0-9][0-9a-f]*h(?!\w)|h'[0-9a-f]*'`, Type: chroma.LiteralNumberHex},
+				{Pattern: number, Type: chroma.LiteralNumberHex},
 				{Pattern: `(?:%|0b)[01]+|[01]+b(?!\w)|b'[01]*'`, Type: chroma.LiteralNumberBin},
 				{Pattern: `[0-9]+|d'[0-9]*'`, Type: chroma.LiteralNumberInteger},
 				{Pattern: symbol, Type: chroma.Text},

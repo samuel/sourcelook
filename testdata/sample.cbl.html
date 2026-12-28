@@ -1,0 +1,16 @@
+<body class="bg">
+<pre class="chroma"><code><span class="line"><span class="ln"> 1</span><span class="cl"><span class="c">      </span> <span class="kr">IDENTIFICATION</span> <span class="kr">DIVISION</span><span class="p">.</span><span class="err">
+</span></span></span><span class="line"><span class="ln"> 2</span><span class="cl"><span class="c">      </span> <span class="kr">PROGRAM-ID</span><span class="p">.</span> <span class="nv">COUNTER</span><span class="p">.</span><span class="err">
+</span></span></span><span class="line"><span class="ln"> 3</span><span class="cl"><span class="c">      </span> <span class="kr">DATA</span> <span class="kr">DIVISION</span><span class="p">.</span><span class="err">
+</span></span></span><span class="line"><span class="ln"> 4</span><span class="cl"><span class="c">      </span> <span class="kr">WORKING-STORAGE</span> <span class="kr">SECTION</span><span class="p">.</span><span class="err">
+</span></span></span><span class="line"><span class="ln"> 5</span><span class="cl"><span class="c">      </span> <span class="mi">01  </span><span class="nv">WS-COUNT</span>        <span class="kt">PIC 9(3)</span> <span class="kp">VALUE</span> <span class="mi">0</span><span class="p">.</span><span class="err">
+</span></span></span><span class="line"><span class="ln"> 6</span><span class="cl"><span class="c">      </span> <span class="kr">PROCEDURE</span> <span class="kr">DIVISION</span><span class="p">.</span><span class="err">
+</span></span></span><span class="line"><span class="ln"> 7</span><span class="cl"><span class="c">      * Count to ten.
+</span></span></span><span class="line"><span class="ln"> 8</span><span class="cl"><span class="c">      </span>     <span class="kr">PERFORM</span> <span class="mi">10 </span><span class="kp">TIMES
+</span></span></span><span class="line"><span class="ln"> 9</span><span class="cl"><span class="kp">              </span> <span class="kr">ADD</span> <span class="mi">1 </span><span class="kp">TO</span> <span class="nv">WS-COUNT</span><span class="err">
+</span></span></span><span class="line"><span class="ln">10</span><span class="cl"><span class="c">      </span>     <span class="kr">END-PERFORM</span><span class="p">.</span><span class="err">
+</span></span></span><span class="line"><span class="ln">11</span><span class="cl"><span class="c">      </span>     <span class="kr">DISPLAY </span><span class="s2">&#34;COUNT: &#34;</span> <span class="nv">WS-COUNT</span><span class="p">.</span><span class="err">
+</span></span></span><span class="line"><span class="ln">12</span><span class="cl"><span class="c">      </span>     <span class="kr">STOP</span> <span class="kp">RUN</span><span class="p">.</span><span class="err">
+</span></span></span></code></pre>
+</body>
+</html>

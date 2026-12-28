@@ -1,0 +1,10 @@
+<body class="bg">
+<pre class="chroma"><code><span class="line"><span class="ln">1</span><span class="cl"><span class="p">(</span><span class="kd">ns </span><span class="nv">sample.time</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">2</span><span class="cl">
+</span></span><span class="line"><span class="ln">3</span><span class="cl"><span class="c1">;; Milliseconds since 1970 on either platform.</span>
+</span></span><span class="line"><span class="ln">4</span><span class="cl"><span class="p">(</span><span class="kd">defn </span><span class="nv">now</span> <span class="p">[]</span>
+</span></span><span class="line"><span class="ln">5</span><span class="cl">  <span class="o">#</span><span class="nv">?</span><span class="p">(</span><span class="ss">:clj</span>  <span class="p">(</span><span class="nf">System/currentTimeMillis</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">6</span><span class="cl">     <span class="ss">:cljs</span> <span class="p">(</span><span class="nf">.getTime</span> <span class="p">(</span><span class="nf">js/Date.</span><span class="p">))))</span>
+</span></span></code></pre>
+</body>
+</html>

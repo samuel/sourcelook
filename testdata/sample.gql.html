@@ -1,0 +1,17 @@
+<body class="bg">
+<pre class="chroma"><code><span class="line"><span class="ln"> 1</span><span class="cl"><span class="c"># The newest posts of one user.</span><span class="w">
+</span></span></span><span class="line"><span class="ln"> 2</span><span class="cl"><span class="kd">query</span><span class="w"> </span><span class="nc">Posts</span><span class="p">(</span><span class="nv">$id</span><span class="p">:</span><span class="w"> </span><span class="nc">ID</span><span class="p">!,</span><span class="w"> </span><span class="nv">$count</span><span class="p">:</span><span class="w"> </span><span class="nc">Int</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="py">10</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="ln"> 3</span><span class="cl"><span class="w">  </span><span class="py">user</span><span class="p">(</span><span class="py">id</span><span class="p">:</span><span class="w"> </span><span class="nv">$id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="ln"> 4</span><span class="cl"><span class="w">    </span><span class="py">name</span><span class="w">
+</span></span></span><span class="line"><span class="ln"> 5</span><span class="cl"><span class="w">    </span><span class="py">posts</span><span class="p">(</span><span class="py">first</span><span class="p">:</span><span class="w"> </span><span class="nv">$count</span><span class="p">)</span><span class="w"> </span><span class="nd">@include</span><span class="p">(</span><span class="py">if</span><span class="p">:</span><span class="w"> </span><span class="nc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="ln"> 6</span><span class="cl"><span class="w">      </span><span class="kd">...</span><span class="py">PostFields</span><span class="w">
+</span></span></span><span class="line"><span class="ln"> 7</span><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="ln"> 8</span><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="ln"> 9</span><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="ln">10</span><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="ln">11</span><span class="cl"><span class="kd">fragment</span><span class="w"> </span><span class="nc">PostFields</span><span class="w"> </span><span class="kd">on</span><span class="w"> </span><span class="py">Post</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="ln">12</span><span class="cl"><span class="w">  </span><span class="py">title</span><span class="w">
+</span></span></span><span class="line"><span class="ln">13</span><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span></code></pre>
+</body>
+</html>

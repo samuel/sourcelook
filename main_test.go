@@ -306,6 +306,7 @@ func TestAssemblyTokens(t *testing.T) {
 		{mos6502, "ptr = %01\n.org $c000", []string{"nl:ptr", "o:=", "mb:%01", "nb:.org", "mh:$c000"}},
 		{mos6502, "\tdb \"a;b\", 'c'\nldaa\tldax", []string{"nb:db", `s:"a;b"`, "p:,", "s:'c'", "nl:ldaa"}},
 		{chip8, "\tld v0, $20 ; c", []string{"k:ld", "nb:v0", "p:,", "mh:$20", "c1:; c"}},
+		{chip8, "\tld i, #1F", []string{"k:ld", "nb:i", "p:,", "mh:#1F"}},
 		{i8051, "00101$:\tmov a, #0ffh", []string{"nl:00101$:", "k:mov", "nb:a", "p:,", "p:#", "mh:0ffh"}},
 		{m68k, "* c\nloop\tmove.l (a0)+, d0\n\tdc.b 'a',0", []string{
 			"c1:* c", "nl:loop", "k:move.l", "p:(", "nb:a0", "p:)", "o:+", "p:,", "nb:d0", "nb:dc.b", "s:'a'", "p:,", "mi:0",

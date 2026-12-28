@@ -1,0 +1,11 @@
+<body class="bg">
+<pre class="chroma"><code><span class="line"><span class="ln">1</span><span class="cl"><span class="c"># Build settings.</span>
+</span></span><span class="line"><span class="ln">2</span><span class="cl"><span class="n">switch</span><span class="p">(</span><span class="s">&#34;path&#34;</span><span class="p">,</span> <span class="s">&#34;</span><span class="si">$projectDir</span><span class="s">/src&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">3</span><span class="cl"><span class="o">--</span><span class="n">define</span><span class="p">:</span><span class="n">release</span>
+</span></span><span class="line"><span class="ln">4</span><span class="cl">
+</span></span><span class="line"><span class="ln">5</span><span class="cl"><span class="n">task</span> <span class="n">test</span><span class="p">,</span> <span class="s">&#34;Run the tests&#34;</span><span class="p">:</span>
+</span></span><span class="line"><span class="ln">6</span><span class="cl">  <span class="k">for</span> <span class="n">file</span> <span class="ow">in</span> <span class="o">[</span><span class="s">&#34;a&#34;</span><span class="p">,</span> <span class="s">&#34;b&#34;</span><span class="o">]</span><span class="p">:</span>
+</span></span><span class="line"><span class="ln">7</span><span class="cl">    <span class="n">exec</span> <span class="s">&#34;nim c -r tests/&#34;</span> <span class="o">&amp;</span> <span class="n">file</span> <span class="o">&amp;</span> <span class="s">&#34;.nim&#34;</span>
+</span></span></code></pre>
+</body>
+</html>

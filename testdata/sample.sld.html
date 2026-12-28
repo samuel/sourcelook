@@ -1,0 +1,16 @@
+<body class="bg">
+<pre class="chroma"><code><span class="line"><span class="ln"> 1</span><span class="cl"><span class="p">(</span><span class="nf">define-library</span> <span class="p">(</span><span class="nf">sample</span> <span class="nv">stack</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl">  <span class="p">(</span><span class="nf">export</span> <span class="nv">make-stack</span> <span class="nv">push!</span> <span class="nv">pop!</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl">  <span class="p">(</span><span class="nf">import</span> <span class="p">(</span><span class="nf">scheme</span> <span class="nv">base</span><span class="p">))</span>
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl">  <span class="p">(</span><span class="nf">begin</span>
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl">    <span class="c1">;; A stack is a list in a vector.</span>
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl">    <span class="p">(</span><span class="k">define </span><span class="p">(</span><span class="nf">make-stack</span><span class="p">)</span> <span class="p">(</span><span class="nb">vector </span><span class="o">&#39;</span><span class="p">()))</span>
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl">    <span class="p">(</span><span class="k">define </span><span class="p">(</span><span class="nf">push!</span> <span class="nv">stack</span> <span class="nv">value</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl">      <span class="p">(</span><span class="nb">vector-set! </span><span class="nv">stack</span> <span class="mi">0</span> <span class="p">(</span><span class="nb">cons </span><span class="nv">value</span> <span class="p">(</span><span class="nb">vector-ref </span><span class="nv">stack</span> <span class="mi">0</span><span class="p">))))</span>
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl">    <span class="p">(</span><span class="k">define </span><span class="p">(</span><span class="nf">pop!</span> <span class="nv">stack</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">10</span><span class="cl">      <span class="p">(</span><span class="k">let </span><span class="p">((</span><span class="nf">items</span> <span class="p">(</span><span class="nb">vector-ref </span><span class="nv">stack</span> <span class="mi">0</span><span class="p">)))</span>
+</span></span><span class="line"><span class="ln">11</span><span class="cl">        <span class="p">(</span><span class="nb">vector-set! </span><span class="nv">stack</span> <span class="mi">0</span> <span class="p">(</span><span class="nb">cdr </span><span class="nv">items</span><span class="p">))</span>
+</span></span><span class="line"><span class="ln">12</span><span class="cl">        <span class="p">(</span><span class="nb">car </span><span class="nv">items</span><span class="p">)))))</span>
+</span></span></code></pre>
+</body>
+</html>

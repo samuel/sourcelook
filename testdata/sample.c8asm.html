@@ -1,0 +1,18 @@
+<body class="bg">
+<pre class="chroma"><code><span class="line"><span class="ln"> 1</span><span class="cl"><span class="c1">; Draw a sprite and wait for a key.</span>
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl"><span class="nl">start:</span>
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl">    <span class="k">cls</span>
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl">    <span class="k">ld</span> <span class="nb">i</span><span class="p">,</span> sprite
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl">    <span class="k">ld</span> <span class="nb">v0</span><span class="p">,</span> <span class="mh">#1C</span>
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl">    <span class="k">ld</span> <span class="nb">v1</span><span class="p">,</span> <span class="mi">12</span>
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl">    <span class="k">drw</span> <span class="nb">v0</span><span class="p">,</span> <span class="nb">v1</span><span class="p">,</span> <span class="mi">5</span>
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl">    <span class="k">ld</span> <span class="nb">v2</span><span class="p">,</span> <span class="nb">k</span>
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl">    <span class="k">se</span> <span class="nb">v2</span><span class="p">,</span> <span class="mh">#0F</span>
+</span></span><span class="line"><span class="ln">10</span><span class="cl">    <span class="k">jp</span> start
+</span></span><span class="line"><span class="ln">11</span><span class="cl">    <span class="k">exit</span>
+</span></span><span class="line"><span class="ln">12</span><span class="cl">
+</span></span><span class="line"><span class="ln">13</span><span class="cl"><span class="nl">sprite:</span>
+</span></span><span class="line"><span class="ln">14</span><span class="cl">    <span class="nb">db</span> <span class="mh">#F0</span><span class="p">,</span> <span class="mh">#90</span><span class="p">,</span> <span class="mh">#90</span><span class="p">,</span> <span class="mh">#90</span><span class="p">,</span> <span class="mh">#F0</span>
+</span></span></code></pre>
+</body>
+</html>

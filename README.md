@@ -5,12 +5,12 @@ doesn't preview itself:
 
 | Group                   | Languages |
 | ----------------------- | --------- |
-| Systems                 | Crystal (`.cr`), D (`.d`), Go (`.go`), Nim (`.nim`), Rust (`.rs`), Zig (`.zig`) |
-| Applications            | Dart (`.dart`), Julia (`.jl`), Kotlin (`.kt`), Lua (`.lua`), Scala (`.scala`) |
-| Functional              | Clojure (`.clj`), Elixir (`.ex`, `.exs`), Erlang (`.erl`), Haskell (`.hs`), OCaml (`.ml`), Scheme (`.scm`) |
-| Config and schemas      | GraphQL (`.graphql`), Nix (`.nix`), Protocol Buffers (`.proto`), Terraform (`.tf`), TOML (`.toml`) |
-| Hardware and shaders    | HLSL (`.hlsl`), SystemVerilog (`.sv`), VHDL (`.vhd`), WGSL (`.wgsl`) |
-| Assembly and retro      | Assembly (`.asm`), Z80 assembly (`.z80`), BASIC (`.bas`), COBOL (`.cob`) |
+| Systems                 | Crystal (`.cr`), D (`.d`, `.di`), Go (`.go`), Nim (`.nim`, `.nims`, `.nimble`), Rust (`.rs`), Zig (`.zig`) |
+| Applications            | Dart (`.dart`), Julia (`.jl`), Kotlin (`.kt`, `.kts`), Lua (`.lua`), Scala (`.scala`, `.sbt`) |
+| Functional              | Clojure (`.clj`, `.cljs`, `.cljc`), Elixir (`.ex`, `.exs`), Erlang (`.erl`, `.hrl`), Haskell (`.hs`), OCaml (`.ml`, `.mli`), Scheme (`.scm`, `.ss`, `.sld`) |
+| Config and schemas      | GraphQL (`.graphql`, `.graphqls`, `.gql`), HCL (`.hcl`), Nix (`.nix`), Protocol Buffers (`.proto`), Terraform (`.tf`, `.tfvars`), TOML (`.toml`) |
+| Hardware and shaders    | HLSL (`.hlsl`, `.hlsli`, `.fx`, `.fxh`), SystemVerilog (`.sv`, `.svh`), VHDL (`.vhd`, `.vhdl`), WGSL (`.wgsl`) |
+| Assembly and retro      | Assembly (`.asm`), CHIP-8 assembly (`.c8asm`), Z80 assembly (`.z80`), BASIC (`.bas`), COBOL (`.cob`, `.cbl`, `.cpy`) |
 
 Files that macOS already previews, such as C, Python, and Swift, keep their built-in preview.
 

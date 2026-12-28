@@ -1,0 +1,25 @@
+<body class="bg">
+<pre class="chroma"><code><span class="line"><span class="ln"> 1</span><span class="cl"><span class="k">library</span> <span class="nn">ieee</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl"><span class="k">use</span> <span class="nn">ieee.std_logic_1164.</span><span class="k">all</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl">
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl"><span class="c1">-- A register with a synchronous reset.</span>
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl"><span class="k">entity</span> <span class="nc">reg</span> <span class="k">is</span>
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl">  <span class="k">port</span> <span class="p">(</span>
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl">    <span class="n">clk</span><span class="p">,</span> <span class="n">rst</span> <span class="o">:</span> <span class="k">in</span>  <span class="kt">std_logic</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl">    <span class="n">d</span>        <span class="o">:</span> <span class="k">in</span>  <span class="kt">std_logic_vector</span><span class="p">(</span><span class="mi">7</span> <span class="k">downto</span> <span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl">    <span class="n">q</span>        <span class="o">:</span> <span class="k">out</span> <span class="kt">std_logic_vector</span><span class="p">(</span><span class="mi">7</span> <span class="k">downto</span> <span class="mi">0</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">10</span><span class="cl">  <span class="p">);</span>
+</span></span><span class="line"><span class="ln">11</span><span class="cl"><span class="k">end</span> <span class="k">entity</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">12</span><span class="cl">
+</span></span><span class="line"><span class="ln">13</span><span class="cl"><span class="k">architecture</span> <span class="nc">rtl</span> <span class="k">of</span> <span class="nc">reg</span> <span class="k">is</span>
+</span></span><span class="line"><span class="ln">14</span><span class="cl"><span class="k">begin</span>
+</span></span><span class="line"><span class="ln">15</span><span class="cl">  <span class="k">process</span> <span class="p">(</span><span class="n">clk</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">16</span><span class="cl">  <span class="k">begin</span>
+</span></span><span class="line"><span class="ln">17</span><span class="cl">    <span class="k">if</span> <span class="n">rising_edge</span><span class="p">(</span><span class="n">clk</span><span class="p">)</span> <span class="k">then</span>
+</span></span><span class="line"><span class="ln">18</span><span class="cl">      <span class="n">q</span> <span class="o">&lt;=</span> <span class="p">(</span><span class="k">others</span> <span class="o">=&gt;</span> <span class="sc">&#39;0&#39;</span><span class="p">)</span> <span class="k">when</span> <span class="n">rst</span> <span class="o">=</span> <span class="sc">&#39;1&#39;</span> <span class="k">else</span> <span class="n">d</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">19</span><span class="cl">    <span class="k">end</span> <span class="k">if</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">20</span><span class="cl">  <span class="k">end</span> <span class="k">process</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">21</span><span class="cl"><span class="k">end</span> <span class="k">architecture</span><span class="p">;</span>
+</span></span></code></pre>
+</body>
+</html>

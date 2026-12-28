@@ -1,0 +1,14 @@
+<body class="bg">
+<pre class="chroma"><code><span class="line"><span class="ln"> 1</span><span class="cl"><span class="o">#</span><span class="nv">lang</span> <span class="nv">scheme</span>
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl"><span class="c1">;; Sum the squares of a list.</span>
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl"><span class="p">(</span><span class="k">define </span><span class="p">(</span><span class="nf">sum-squares</span> <span class="nv">numbers</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl">  <span class="p">(</span><span class="k">let </span><span class="nv">loop</span> <span class="p">((</span><span class="nf">rest</span> <span class="nv">numbers</span><span class="p">)</span> <span class="p">(</span><span class="nf">total</span> <span class="mi">0</span><span class="p">))</span>
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl">    <span class="p">(</span><span class="k">if </span><span class="p">(</span><span class="nb">null? </span><span class="nv">rest</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl">        <span class="nv">total</span>
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl">        <span class="p">(</span><span class="nf">loop</span> <span class="p">(</span><span class="nb">cdr </span><span class="nv">rest</span><span class="p">)</span> <span class="p">(</span><span class="nb">+ </span><span class="nv">total</span> <span class="p">(</span><span class="nb">* </span><span class="p">(</span><span class="nb">car </span><span class="nv">rest</span><span class="p">)</span> <span class="p">(</span><span class="nb">car </span><span class="nv">rest</span><span class="p">)))))))</span>
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl">
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl"><span class="p">(</span><span class="nb">display </span><span class="p">(</span><span class="nf">sum-squares</span> <span class="o">&#39;</span><span class="p">(</span><span class="mi">1</span> <span class="mi">2</span> <span class="mi">3</span><span class="p">)))</span>
+</span></span><span class="line"><span class="ln">10</span><span class="cl"><span class="p">(</span><span class="nf">newline</span><span class="p">)</span>
+</span></span></code></pre>
+</body>
+</html>

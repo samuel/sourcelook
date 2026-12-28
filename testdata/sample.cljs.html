@@ -1,0 +1,13 @@
+<body class="bg">
+<pre class="chroma"><code><span class="line"><span class="ln">1</span><span class="cl"><span class="p">(</span><span class="kd">ns </span><span class="nv">sample.core</span>
+</span></span><span class="line"><span class="ln">2</span><span class="cl">  <span class="p">(</span><span class="ss">:require</span> <span class="p">[</span><span class="nv">clojure.string</span> <span class="ss">:as</span> <span class="nv">str</span><span class="p">]))</span>
+</span></span><span class="line"><span class="ln">3</span><span class="cl">
+</span></span><span class="line"><span class="ln">4</span><span class="cl"><span class="c1">;; Show a greeting in the page.</span>
+</span></span><span class="line"><span class="ln">5</span><span class="cl"><span class="p">(</span><span class="kd">defn </span><span class="nv">greet!</span> <span class="p">[</span><span class="nv">name</span><span class="p">]</span>
+</span></span><span class="line"><span class="ln">6</span><span class="cl">  <span class="p">(</span><span class="k">let </span><span class="p">[</span><span class="nv">el</span> <span class="p">(</span><span class="nf">js/document.getElementById</span> <span class="s">&#34;app&#34;</span><span class="p">)]</span>
+</span></span><span class="line"><span class="ln">7</span><span class="cl">    <span class="p">(</span><span class="nf">set!</span> <span class="p">(</span><span class="nf">.-textContent</span> <span class="nv">el</span><span class="p">)</span> <span class="p">(</span><span class="nf">str/upper-case</span> <span class="p">(</span><span class="nb">str </span><span class="s">&#34;Hello, &#34;</span> <span class="nv">name</span><span class="p">)))))</span>
+</span></span><span class="line"><span class="ln">8</span><span class="cl">
+</span></span><span class="line"><span class="ln">9</span><span class="cl"><span class="p">(</span><span class="nf">greet!</span> <span class="s">&#34;world&#34;</span><span class="p">)</span>
+</span></span></code></pre>
+</body>
+</html>

@@ -9,6 +9,7 @@ import (
 var languages = map[string]language{
 	"com.descolada.sourcelook.assembly":      {name: "Assembly", detect: detectAssembly},
 	"com.descolada.sourcelook.basic":         {name: "BASIC", lexer: "QBasic"},
+	"com.descolada.sourcelook.chip8":         chip8,
 	"com.descolada.sourcelook.clojure":       {name: "Clojure", lexer: "Clojure"},
 	"com.descolada.sourcelook.cobol":         {name: "COBOL", lexer: "COBOL"},
 	"com.descolada.sourcelook.crystal":       {name: "Crystal", lexer: "Crystal"},
@@ -19,6 +20,7 @@ var languages = map[string]language{
 	"com.descolada.sourcelook.go":            {name: "Go", lexer: "Go"},
 	"com.descolada.sourcelook.graphql":       {name: "GraphQL", lexer: "GraphQL"},
 	"com.descolada.sourcelook.haskell":       {name: "Haskell", lexer: "Haskell"},
+	"com.descolada.sourcelook.hcl":           {name: "HCL", lexer: "HCL"},
 	"com.descolada.sourcelook.hlsl":          {name: "HLSL", lexer: "HLSL"},
 	"com.descolada.sourcelook.julia":         {name: "Julia", lexer: "Julia"},
 	"com.descolada.sourcelook.kotlin":        {name: "Kotlin", lexer: "Kotlin"},

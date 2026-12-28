@@ -1,0 +1,16 @@
+<body class="bg">
+<pre class="chroma"><code><span class="line"><span class="ln"> 1</span><span class="cl"><span class="c1">// D import file for sample.d
+</span></span></span><span class="line"><span class="ln"> 2</span><span class="cl"><span class="kn">module</span> <span class="nn">sample</span><span class="o">;</span>
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl">
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl"><span class="kn">import</span> <span class="nn">std.range</span> <span class="o">:</span> <span class="n">isInputRange</span><span class="o">;</span>
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl">
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl"><span class="kd">struct</span> <span class="nc">Point</span>
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl"><span class="o">{</span>
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl">    <span class="kt">double</span> <span class="n">x</span><span class="o">,</span> <span class="n">y</span><span class="o">;</span>
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl">    <span class="kt">double</span> <span class="nf">length</span><span class="o">()</span> <span class="kd">const</span> <span class="kd">pure</span> <span class="kd">nothrow</span> <span class="nd">@safe</span><span class="o">;</span>
+</span></span><span class="line"><span class="ln">10</span><span class="cl"><span class="o">}</span>
+</span></span><span class="line"><span class="ln">11</span><span class="cl">
+</span></span><span class="line"><span class="ln">12</span><span class="cl"><span class="kt">double</span> <span class="nf">total</span><span class="o">(</span><span class="n">R</span><span class="o">)(</span><span class="n">R</span> <span class="n">points</span><span class="o">)</span> <span class="k">if</span> <span class="o">(</span><span class="n">isInputRange</span><span class="o">!</span><span class="n">R</span><span class="o">);</span>
+</span></span></code></pre>
+</body>
+</html>

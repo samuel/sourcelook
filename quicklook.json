@@ -31,11 +31,27 @@
       "thumbnail": false
     },
     {
+      "id": "com.descolada.sourcelook.chip8",
+      "declare": "imported",
+      "description": "CHIP-8 assembly source",
+      "extensions": [
+        "c8asm"
+      ],
+      "conformsTo": [
+        "public.assembly-source"
+      ],
+      "referenceURL": "http://devernay.free.fr/hacks/chip8/C8TECH10.HTM",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
       "id": "com.descolada.sourcelook.clojure",
       "declare": "imported",
       "description": "Clojure source",
       "extensions": [
-        "clj"
+        "clj",
+        "cljs",
+        "cljc"
       ],
       "conformsTo": [
         "public.source-code"
@@ -49,7 +65,9 @@
       "declare": "imported",
       "description": "COBOL source",
       "extensions": [
-        "cob"
+        "cob",
+        "cbl",
+        "cpy"
       ],
       "conformsTo": [
         "public.source-code"
@@ -76,7 +94,8 @@
       "declare": "imported",
       "description": "D source",
       "extensions": [
-        "d"
+        "d",
+        "di"
       ],
       "conformsTo": [
         "public.source-code"
@@ -119,7 +138,8 @@
       "declare": "imported",
       "description": "Erlang source",
       "extensions": [
-        "erl"
+        "erl",
+        "hrl"
       ],
       "conformsTo": [
         "public.source-code"
@@ -147,7 +167,9 @@
       "declare": "imported",
       "description": "GraphQL document",
       "extensions": [
-        "graphql"
+        "graphql",
+        "gql",
+        "graphqls"
       ],
       "conformsTo": [
         "public.source-code"
@@ -171,11 +193,28 @@
       "thumbnail": false
     },
     {
+      "id": "com.descolada.sourcelook.hcl",
+      "declare": "imported",
+      "description": "HCL configuration",
+      "extensions": [
+        "hcl"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://github.com/hashicorp/hcl",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
       "id": "com.descolada.sourcelook.hlsl",
       "declare": "imported",
       "description": "HLSL shader source",
       "extensions": [
-        "hlsl"
+        "hlsl",
+        "hlsli",
+        "fx",
+        "fxh"
       ],
       "conformsTo": [
         "public.source-code"
@@ -203,7 +242,8 @@
       "declare": "imported",
       "description": "Kotlin source",
       "extensions": [
-        "kt"
+        "kt",
+        "kts"
       ],
       "conformsTo": [
         "public.source-code"
@@ -231,7 +271,9 @@
       "declare": "imported",
       "description": "Nim source",
       "extensions": [
-        "nim"
+        "nim",
+        "nims",
+        "nimble"
       ],
       "conformsTo": [
         "public.source-code"
@@ -259,7 +301,8 @@
       "declare": "imported",
       "description": "OCaml source",
       "extensions": [
-        "ml"
+        "ml",
+        "mli"
       ],
       "conformsTo": [
         "public.source-code"
@@ -301,7 +344,8 @@
       "declare": "imported",
       "description": "Scala source",
       "extensions": [
-        "scala"
+        "scala",
+        "sbt"
       ],
       "conformsTo": [
         "public.source-code"
@@ -315,7 +359,9 @@
       "declare": "imported",
       "description": "Scheme source",
       "extensions": [
-        "scm"
+        "scm",
+        "ss",
+        "sld"
       ],
       "conformsTo": [
         "public.source-code"
@@ -329,7 +375,8 @@
       "declare": "imported",
       "description": "SystemVerilog source",
       "extensions": [
-        "sv"
+        "sv",
+        "svh"
       ],
       "conformsTo": [
         "public.source-code"
@@ -342,7 +389,8 @@
       "declare": "imported",
       "description": "Terraform configuration",
       "extensions": [
-        "tf"
+        "tf",
+        "tfvars"
       ],
       "conformsTo": [
         "public.source-code"
@@ -370,7 +418,8 @@
       "declare": "imported",
       "description": "VHDL source",
       "extensions": [
-        "vhd"
+        "vhd",
+        "vhdl"
       ],
       "conformsTo": [
         "public.source-code"

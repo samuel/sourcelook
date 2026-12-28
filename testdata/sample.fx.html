@@ -1,0 +1,20 @@
+<body class="bg">
+<pre class="chroma"><code><span class="line"><span class="ln"> 1</span><span class="cl"><span class="kt">float4x4</span> <span class="n">World</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl"><span class="k">texture</span> <span class="n">Diffuse</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl"><span class="n">sampler2D</span> <span class="n">DiffuseSampler</span> <span class="o">=</span> <span class="n">sampler_state</span> <span class="p">{</span> <span class="n">Texture</span> <span class="o">=</span> <span class="o">&lt;</span><span class="n">Diffuse</span><span class="o">&gt;</span><span class="p">;</span> <span class="p">};</span>
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl">
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl"><span class="kt">float4</span> <span class="n">PixelMain</span><span class="p">(</span><span class="kt">float2</span> <span class="n">uv</span> <span class="o">:</span> <span class="n">TEXCOORD0</span><span class="p">)</span> <span class="o">:</span> <span class="n">COLOR0</span>
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl">    <span class="k">return</span> <span class="nb">tex2D</span><span class="p">(</span><span class="n">DiffuseSampler</span><span class="p">,</span> <span class="n">uv</span><span class="p">);</span> <span class="c1">// no lighting</span>
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl">
+</span></span><span class="line"><span class="ln">10</span><span class="cl"><span class="k">technique</span> <span class="n">Simple</span>
+</span></span><span class="line"><span class="ln">11</span><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="ln">12</span><span class="cl">    <span class="k">pass</span> <span class="n">P0</span>
+</span></span><span class="line"><span class="ln">13</span><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="ln">14</span><span class="cl">        <span class="kt">PixelShader</span> <span class="o">=</span> <span class="k">compile</span> <span class="n">ps_3_0</span> <span class="n">PixelMain</span><span class="p">();</span>
+</span></span><span class="line"><span class="ln">15</span><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="ln">16</span><span class="cl"><span class="p">}</span>
+</span></span></code></pre>
+</body>
+</html>
