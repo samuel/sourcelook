@@ -20,7 +20,8 @@ Files that macOS already previews, such as C, Python, and Swift, keep their buil
   code. Otherwise only the comments are highlighted.
 - Files over 512 KB, and files that take more than 2 seconds to highlight, are shown as plain text. Only the
   first 2 MB of a file is shown.
-- Text can't be selected, because Quick Look doesn't allow it.
+- Text can't be selected, because Quick Look doesn't allow it. To copy text or zoom, open SourceLook from
+  `~/Applications` and drop the file on its window.
 
 ## Installing
 
