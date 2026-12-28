@@ -54,6 +54,8 @@ goql settings SourceLook                # show the settings
 goql settings SourceLook text-size 14   # change one
 ```
 
+The window of a file in SourceLook also has them, to change them only for that window.
+
 - `text-size`: `10`, `12`, `14`, `16`, or `20` pixels.
 - `wrap`: wrap long lines (`on`), or scroll sideways to see the rest (`off`).
 - `line-numbers`: `on` or `off`.
