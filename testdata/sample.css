@@ -1,0 +1,12 @@
+/* Colors for both modes. */
+:root {
+  --accent: #0969da;
+}
+
+@media (prefers-color-scheme: dark) {
+  body > .note::before {
+    color: var(--accent);
+    margin: 0 1.5em;
+    content: "Note: ";
+  }
+}

@@ -1,0 +1,18 @@
+<body class="bg">
+<pre class="chroma"><code><span class="line"><span class="ln"> 1</span><span class="cl"><span class="kn">package</span> <span class="n">sample</span>
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl">
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl"><span class="cm">/** A list of names. */</span>
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl"><span class="kd">class</span> <span class="nc">Greeter</span> <span class="o">{</span>
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl">    <span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span> <span class="n">names</span> <span class="o">=</span> <span class="o">[]</span>
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl">
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl">    <span class="kt">def</span> <span class="nf">greet</span><span class="o">()</span> <span class="o">{</span>
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl">        <span class="n">names</span><span class="o">.</span><span class="na">findAll</span> <span class="o">{</span> <span class="n">it</span> <span class="o">}.</span><span class="na">collect</span> <span class="o">{</span> <span class="n">name</span> <span class="o">-&gt;</span> <span class="s2">&#34;Hello, ${name}!&#34;</span> <span class="o">}</span>
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl">    <span class="o">}</span>
+</span></span><span class="line"><span class="ln">10</span><span class="cl"><span class="o">}</span>
+</span></span><span class="line"><span class="ln">11</span><span class="cl">
+</span></span><span class="line"><span class="ln">12</span><span class="cl"><span class="kt">def</span> <span class="n">greeter</span> <span class="o">=</span> <span class="k">new</span> <span class="n">Greeter</span><span class="o">(</span><span class="nl">names:</span> <span class="o">[</span><span class="s1">&#39;Ada&#39;</span><span class="o">,</span> <span class="s1">&#39;Grace&#39;</span><span class="o">])</span>
+</span></span><span class="line"><span class="ln">13</span><span class="cl"><span class="n">greeter</span><span class="o">.</span><span class="na">greet</span><span class="o">().</span><span class="na">each</span> <span class="o">{</span> <span class="n">println</span> <span class="n">it</span> <span class="o">}</span>
+</span></span><span class="line"><span class="ln">14</span><span class="cl"><span class="k">assert</span> <span class="n">greeter</span><span class="o">.</span><span class="na">names</span><span class="o">.</span><span class="na">size</span><span class="o">()</span> <span class="o">==</span> <span class="mi">2</span> <span class="c1">// both of them
+</span></span></span></code></pre>
+</body>
+</html>

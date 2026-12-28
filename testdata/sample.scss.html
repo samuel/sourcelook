@@ -1,0 +1,21 @@
+<body class="bg">
+<pre class="chroma"><code><span class="line"><span class="ln"> 1</span><span class="cl"><span class="k">@use</span> <span class="s2">&#34;sass:math&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl">
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl"><span class="nv">$gap</span><span class="o">:</span> <span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl">
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl"><span class="c1">// A row of cards.
+</span></span></span><span class="line"><span class="ln"> 6</span><span class="cl"><span class="nc">.cards</span> <span class="p">{</span>
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl">  <span class="na">display</span><span class="o">:</span> <span class="ni">flex</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl">  <span class="na">gap</span><span class="o">:</span> <span class="ni">math</span><span class="o">.</span><span class="nf">div</span><span class="p">(</span><span class="nv">$gap</span><span class="o">,</span> <span class="mi">2</span><span class="p">);</span>
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl">
+</span></span><span class="line"><span class="ln">10</span><span class="cl">  <span class="k">&amp;</span><span class="nd">:hover</span> <span class="nc">.title</span> <span class="p">{</span>
+</span></span><span class="line"><span class="ln">11</span><span class="cl">    <span class="na">color</span><span class="o">:</span> <span class="nf">darken</span><span class="p">(</span><span class="mh">#0969da</span><span class="o">,</span> <span class="mi">10</span><span class="kt">%</span><span class="p">);</span>
+</span></span><span class="line"><span class="ln">12</span><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="ln">13</span><span class="cl">
+</span></span><span class="line"><span class="ln">14</span><span class="cl">  <span class="k">@include</span><span class="nd"> wide</span> <span class="p">{</span>
+</span></span><span class="line"><span class="ln">15</span><span class="cl">    <span class="na">gap</span><span class="o">:</span> <span class="nv">$gap</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">16</span><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="ln">17</span><span class="cl"><span class="p">}</span>
+</span></span></code></pre>
+</body>
+</html>

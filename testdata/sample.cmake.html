@@ -1,0 +1,13 @@
+<body class="bg">
+<pre class="chroma"><code><span class="line"><span class="ln">1</span><span class="cl"><span class="c"># Find the library and add a target for it.
+</span></span></span><span class="line"><span class="ln">2</span><span class="cl"><span class="nb">function</span><span class="p">(</span><span class="s">add_sample</span> <span class="s">name</span><span class="p">)</span><span class="err">
+</span></span></span><span class="line"><span class="ln">3</span><span class="cl">  <span class="nb">find_path</span><span class="p">(</span><span class="s">SAMPLE_INCLUDE_DIR</span> <span class="s">sample.h</span> <span class="s">HINTS</span> <span class="s2">&#34;${CMAKE_PREFIX_PATH}/include&#34;</span><span class="p">)</span><span class="err">
+</span></span></span><span class="line"><span class="ln">4</span><span class="cl">  <span class="nb">if</span><span class="p">(</span><span class="s">NOT</span> <span class="s">SAMPLE_INCLUDE_DIR</span><span class="p">)</span><span class="err">
+</span></span></span><span class="line"><span class="ln">5</span><span class="cl">    <span class="nb">message</span><span class="p">(</span><span class="s">FATAL_ERROR</span> <span class="s2">&#34;sample.h not found&#34;</span><span class="p">)</span><span class="err">
+</span></span></span><span class="line"><span class="ln">6</span><span class="cl">  <span class="nb">endif</span><span class="p">()</span><span class="err">
+</span></span></span><span class="line"><span class="ln">7</span><span class="cl">  <span class="nb">add_library</span><span class="p">(</span><span class="o">${</span><span class="nv">name</span><span class="o">}</span> <span class="s">STATIC</span> <span class="o">${</span><span class="nv">ARGN</span><span class="o">}</span><span class="p">)</span><span class="err">
+</span></span></span><span class="line"><span class="ln">8</span><span class="cl">  <span class="nb">target_include_directories</span><span class="p">(</span><span class="o">${</span><span class="nv">name</span><span class="o">}</span> <span class="s">PUBLIC</span> <span class="o">${</span><span class="nv">SAMPLE_INCLUDE_DIR</span><span class="o">}</span><span class="p">)</span><span class="err">
+</span></span></span><span class="line"><span class="ln">9</span><span class="cl"><span class="nb">endfunction</span><span class="p">()</span><span class="err">
+</span></span></span></code></pre>
+</body>
+</html>

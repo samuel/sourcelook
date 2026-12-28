@@ -1,0 +1,14 @@
+# Settings of a service.
+name: sample
+replicas: 2
+debug: false
+ports:
+  - 8080
+  - "8443"
+env: &defaults
+  LOG_LEVEL: info
+test:
+  <<: *defaults
+  script: |
+    echo "running"
+    make test

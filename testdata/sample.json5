@@ -1,0 +1,10 @@
+// Settings with names that don't need quotes.
+{
+  name: 'sample',
+  mask: 0xFF,
+  ratio: .5,
+  limit: +Infinity,
+  "tags": ["a", "b",],
+  text: 'one \
+line',
+}

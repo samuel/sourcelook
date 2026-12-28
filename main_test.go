@@ -47,6 +47,9 @@ func TestPreview(t *testing.T) {
 		{"sample.rs", "com.descolada.sourcelook.rust", "Rust, 10 lines, sample.rs", `<span class="k">fn</span>`},
 		{"sample.asm", "com.descolada.sourcelook.assembly", "Z80 Assembly, 12 lines, sample.asm", `<span class="k">ldir</span>`},
 		{"sample.toml", "public.toml", "TOML, 9 lines, sample.toml", `<span class="kc">true</span>`},
+		{"sample.vue", "com.descolada.sourcelook.vue", "Vue, 16 lines, sample.vue", `That&#39;s enough.<span class="p">&lt;/</span>`},
+		{"sample.json5", "com.descolada.sourcelook.json5", "JSON, 10 lines, sample.json5", `<span class="mh">0xFF</span>`},
+		{"sample.yaml", "public.yaml", "YAML, 14 lines, sample.yaml", `<span class="kc">false</span>`},
 		{"sample.z80", "com.descolada.sourcelook.z80", "Z80 Assembly, 4 lines, sample.z80", `<span class="k">ld</span>`},
 	} {
 		t.Run(test.file, func(t *testing.T) {
@@ -158,6 +161,14 @@ func TestManifest(t *testing.T) {
 		if !types[id] {
 			t.Errorf("%s isn't in quicklook.json", id)
 		}
+	}
+	for ext, id := range map[string]string{"css": "public.css", "yaml": "public.yaml", "yml": "public.yaml"} { // declared by macOS
+		if !types[id] {
+			t.Errorf("%s isn't in quicklook.json", id)
+		}
+		extensions[ext] = true
+		p := render(t, "testdata/sample."+ext, id)
+		checkGolden(t, p.Data, "testdata/sample."+ext+".html")
 	}
 	samples, err := filepath.Glob("testdata/sample.*")
 	if err != nil {

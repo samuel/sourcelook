@@ -1,0 +1,11 @@
+<body class="bg">
+<pre class="chroma"><code><span class="line"><span class="ln">1</span><span class="cl"><span class="p">@</span><span class="k">echo</span> off
+</span></span><span class="line"><span class="ln">2</span><span class="cl"><span class="p">:</span><span class="c1">: Start the program next to this script.</span>
+</span></span><span class="line"><span class="ln">3</span><span class="cl"><span class="k">if</span> <span class="s2">&#34;</span><span class="nv">%~1</span><span class="s2">&#34;</span><span class="o">==</span><span class="s2">&#34;&#34;</span> <span class="p">(</span>
+</span></span><span class="line"><span class="ln">4</span><span class="cl">    <span class="k">echo</span> Usage: <span class="nv">%~n0</span> FILE
+</span></span><span class="line"><span class="ln">5</span><span class="cl">    <span class="k">exit</span> /b 1
+</span></span><span class="line"><span class="ln">6</span><span class="cl"><span class="p">)</span>
+</span></span><span class="line"><span class="ln">7</span><span class="cl"><span class="s2">&#34;</span><span class="nv">%~dp0</span><span class="s2">sample.exe&#34;</span> <span class="nv">%*</span>
+</span></span></code></pre>
+</body>
+</html>

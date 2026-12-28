@@ -1,0 +1,17 @@
+@use "sass:math";
+
+$gap: 12px;
+
+// A row of cards.
+.cards {
+  display: flex;
+  gap: math.div($gap, 2);
+
+  &:hover .title {
+    color: darken(#0969da, 10%);
+  }
+
+  @include wide {
+    gap: $gap;
+  }
+}

@@ -6,9 +6,12 @@ doesn't preview itself:
 | Group                   | Languages |
 | ----------------------- | --------- |
 | Systems                 | Crystal (`.cr`), D (`.d`, `.di`), Go (`.go`), Nim (`.nim`, `.nims`, `.nimble`), Rust (`.rs`), Zig (`.zig`) |
-| Applications            | Dart (`.dart`), Julia (`.jl`), Kotlin (`.kt`, `.kts`), Lua (`.lua`), Scala (`.scala`, `.sbt`) |
+| Applications            | C# (`.cs`), Dart (`.dart`), Groovy (`.groovy`, `.gradle`), Julia (`.jl`), Kotlin (`.kt`, `.kts`), Lua (`.lua`), Scala (`.scala`, `.sbt`) |
 | Functional              | Clojure (`.clj`, `.cljs`, `.cljc`), Elixir (`.ex`, `.exs`), Erlang (`.erl`, `.hrl`), Haskell (`.hs`), OCaml (`.ml`, `.mli`), Scheme (`.scm`, `.ss`, `.sld`) |
-| Config and schemas      | GraphQL (`.graphql`, `.graphqls`, `.gql`), HCL (`.hcl`), Nix (`.nix`), Protocol Buffers (`.proto`), Terraform (`.tf`, `.tfvars`), TOML (`.toml`) |
+| Web                     | CSS (`.css`), JSX (`.jsx`), Sass (`.sass`, `.scss`), Svelte (`.svelte`), Vue (`.vue`) |
+| Scripts and builds      | Batch (`.bat`, `.cmd`), CMake (`.cmake`), PowerShell (`.ps1`, `.psm1`) |
+| Documents               | BibTeX (`.bib`), TeX (`.tex`) |
+| Config and schemas      | GraphQL (`.graphql`, `.graphqls`, `.gql`), HCL (`.hcl`), INI (`.ini`), JSON with comments (`.jsonc`, `.json5`), Nix (`.nix`), Protocol Buffers (`.proto`), Terraform (`.tf`, `.tfvars`), TOML (`.toml`), YAML (`.yaml`, `.yml`) |
 | Hardware and shaders    | HLSL (`.hlsl`, `.hlsli`, `.fx`, `.fxh`), SystemVerilog (`.sv`, `.svh`), VHDL (`.vhd`, `.vhdl`), WGSL (`.wgsl`) |
 | Assembly and retro      | Assembly (`.asm`), CHIP-8 assembly (`.c8asm`), Z80 assembly (`.z80`), BASIC (`.bas`), COBOL (`.cob`, `.cbl`, `.cpy`) |
 

@@ -1,0 +1,14 @@
+$gap: 12px
+
+// A row of cards.
+=wide
+  @media (min-width: 800px)
+    @content
+
+.cards
+  display: flex
+  gap: $gap
+  &:hover .title
+    color: #0969da
+  +wide
+    gap: $gap * 2

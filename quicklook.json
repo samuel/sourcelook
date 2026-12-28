@@ -31,6 +31,34 @@
       "thumbnail": false
     },
     {
+      "id": "com.descolada.sourcelook.batch",
+      "declare": "imported",
+      "description": "Windows batch file",
+      "extensions": [
+        "bat",
+        "cmd"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.bibtex",
+      "declare": "imported",
+      "description": "BibTeX bibliography",
+      "extensions": [
+        "bib"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://www.bibtex.org",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
       "id": "com.descolada.sourcelook.chip8",
       "declare": "imported",
       "description": "CHIP-8 assembly source",
@@ -61,6 +89,20 @@
       "thumbnail": false
     },
     {
+      "id": "com.descolada.sourcelook.cmake",
+      "declare": "imported",
+      "description": "CMake script",
+      "extensions": [
+        "cmake"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://cmake.org",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
       "id": "com.descolada.sourcelook.cobol",
       "declare": "imported",
       "description": "COBOL source",
@@ -86,6 +128,20 @@
         "public.source-code"
       ],
       "referenceURL": "https://crystal-lang.org",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.csharp",
+      "declare": "imported",
+      "description": "C# source",
+      "extensions": [
+        "cs"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://learn.microsoft.com/dotnet/csharp/",
       "preview": true,
       "thumbnail": false
     },
@@ -179,6 +235,21 @@
       "thumbnail": false
     },
     {
+      "id": "com.descolada.sourcelook.groovy",
+      "declare": "imported",
+      "description": "Groovy source",
+      "extensions": [
+        "groovy",
+        "gradle"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://groovy-lang.org",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
       "id": "com.descolada.sourcelook.haskell",
       "declare": "imported",
       "description": "Haskell source",
@@ -220,6 +291,48 @@
         "public.source-code"
       ],
       "referenceURL": "https://learn.microsoft.com/windows/win32/direct3dhlsl/dx-graphics-hlsl",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.ini",
+      "declare": "imported",
+      "description": "INI configuration",
+      "extensions": [
+        "ini"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.json5",
+      "declare": "imported",
+      "description": "JSON with comments",
+      "extensions": [
+        "jsonc",
+        "json5"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://json5.org",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.jsx",
+      "declare": "imported",
+      "description": "JavaScript source with JSX",
+      "extensions": [
+        "jsx"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://react.dev",
       "preview": true,
       "thumbnail": false
     },
@@ -312,6 +425,21 @@
       "thumbnail": false
     },
     {
+      "id": "com.descolada.sourcelook.powershell",
+      "declare": "imported",
+      "description": "PowerShell script",
+      "extensions": [
+        "ps1",
+        "psm1"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://learn.microsoft.com/powershell/",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
       "id": "com.descolada.sourcelook.protobuf",
       "declare": "imported",
       "description": "Protocol Buffers definition",
@@ -336,6 +464,20 @@
         "public.source-code"
       ],
       "referenceURL": "https://doc.rust-lang.org/reference/",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.sass",
+      "declare": "imported",
+      "description": "Sass style sheet",
+      "extensions": [
+        "sass"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://sass-lang.com",
       "preview": true,
       "thumbnail": false
     },
@@ -371,6 +513,34 @@
       "thumbnail": false
     },
     {
+      "id": "com.descolada.sourcelook.scss",
+      "declare": "imported",
+      "description": "SCSS style sheet",
+      "extensions": [
+        "scss"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://sass-lang.com",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.svelte",
+      "declare": "imported",
+      "description": "Svelte component",
+      "extensions": [
+        "svelte"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://svelte.dev",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
       "id": "com.descolada.sourcelook.systemverilog",
       "declare": "imported",
       "description": "SystemVerilog source",
@@ -396,6 +566,20 @@
         "public.source-code"
       ],
       "referenceURL": "https://developer.hashicorp.com/terraform/language",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.tex",
+      "declare": "imported",
+      "description": "TeX document",
+      "extensions": [
+        "tex"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://www.latex-project.org",
       "preview": true,
       "thumbnail": false
     },
@@ -428,6 +612,20 @@
       "thumbnail": false
     },
     {
+      "id": "com.descolada.sourcelook.vue",
+      "declare": "imported",
+      "description": "Vue component",
+      "extensions": [
+        "vue"
+      ],
+      "conformsTo": [
+        "public.source-code"
+      ],
+      "referenceURL": "https://vuejs.org",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
       "id": "com.descolada.sourcelook.wgsl",
       "declare": "imported",
       "description": "WGSL shader source",
@@ -438,6 +636,19 @@
         "public.source-code"
       ],
       "referenceURL": "https://www.w3.org/TR/WGSL/",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "com.descolada.sourcelook.z80",
+      "declare": "imported",
+      "description": "Z80 assembly source",
+      "extensions": [
+        "z80"
+      ],
+      "conformsTo": [
+        "public.assembly-source"
+      ],
       "preview": true,
       "thumbnail": false
     },
@@ -456,26 +667,25 @@
       "thumbnail": false
     },
     {
-      "id": "com.descolada.sourcelook.z80",
-      "declare": "imported",
-      "description": "Z80 assembly source",
-      "extensions": [
-        "z80"
-      ],
-      "conformsTo": [
-        "public.assembly-source"
-      ],
-      "preview": true,
-      "thumbnail": false
-    },
-    {
       "id": "com.microsoft.hlsl",
       "declare": "none",
       "preview": true,
       "thumbnail": false
     },
     {
+      "id": "com.microsoft.ini",
+      "declare": "none",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
       "id": "org.lua.lua",
+      "declare": "none",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "public.css",
       "declare": "none",
       "preview": true,
       "thumbnail": false
@@ -488,6 +698,12 @@
     },
     {
       "id": "public.toml",
+      "declare": "none",
+      "preview": true,
+      "thumbnail": false
+    },
+    {
+      "id": "public.yaml",
       "declare": "none",
       "preview": true,
       "thumbnail": false

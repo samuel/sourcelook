@@ -1,0 +1,15 @@
+<body class="bg">
+<pre class="chroma"><code><span class="line"><span class="ln"> 1</span><span class="cl"><span class="cm">&lt;#
+</span></span></span><span class="line"><span class="ln"> 2</span><span class="cl"><span class="cm">.</span><span class="sd">SYNOPSIS</span><span class="cm">
+</span></span></span><span class="line"><span class="ln"> 3</span><span class="cl"><span class="cm">    Convert a temperature to Celsius.
+</span></span></span><span class="line"><span class="ln"> 4</span><span class="cl"><span class="cm">#&gt;</span>
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl"><span class="kd">function</span><span class="w"> </span><span class="nb">ConvertTo-Celsius</span> <span class="p">{</span>
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl">    <span class="p">[</span><span class="nb">CmdletBinding</span><span class="p">()]</span>
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl">    <span class="k">param</span><span class="p">([</span><span class="nb">Parameter</span><span class="p">(</span><span class="na">Mandatory</span><span class="p">)][</span><span class="no">double</span><span class="p">]</span><span class="nv">$Fahrenheit</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl">    <span class="k">return</span> <span class="p">(</span><span class="nv">$Fahrenheit</span> <span class="p">-</span> <span class="mf">32</span><span class="p">)</span> <span class="p">*</span> <span class="mf">5</span> <span class="p">/</span> <span class="mf">9</span>
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="ln">10</span><span class="cl">
+</span></span><span class="line"><span class="ln">11</span><span class="cl"><span class="nb">Export-ModuleMember</span> <span class="n">-Function</span> <span class="nb">ConvertTo-Celsius</span>
+</span></span></code></pre>
+</body>
+</html>

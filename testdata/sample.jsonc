@@ -1,0 +1,9 @@
+{
+  // Settings of an editor.
+  "editor.tabSize": 4,
+  "files.exclude": { "**/.git": true },
+  /* No limit
+     on the width. */
+  "editor.rulers": [],
+  "window.title": null, // the default
+}

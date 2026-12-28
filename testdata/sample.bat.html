@@ -1,0 +1,20 @@
+<body class="bg">
+<pre class="chroma"><code><span class="line"><span class="ln"> 1</span><span class="cl"><span class="p">@</span><span class="k">echo</span> off
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl"><span class="c1">rem Build every project in this directory.</span>
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl"><span class="k">setlocal</span> enabledelayedexpansion
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl"><span class="k">set</span> <span class="nv">COUNT</span><span class="p">=</span>0
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl"><span class="k">for</span> /d <span class="se">%%</span>D <span class="k">in</span> <span class="p">(</span>*<span class="p">)</span> <span class="k">do</span> <span class="p">(</span>
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl">    <span class="k">if</span> <span class="k">exist</span> <span class="s2">&#34;</span><span class="se">%%</span><span class="s2">D\build.bat&#34;</span> <span class="p">(</span>
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl">        <span class="k">call</span> <span class="s2">&#34;</span><span class="se">%%</span><span class="s2">D\build.bat&#34;</span> <span class="p">||</span> <span class="k">goto</span> <span class="p">:</span><span class="nl">failed</span>
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl">        <span class="k">set</span> <span class="k">/a</span> <span class="nv">COUNT</span><span class="o">+=</span><span class="mi">1</span>
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl">    <span class="p">)</span>
+</span></span><span class="line"><span class="ln">10</span><span class="cl"><span class="p">)</span>
+</span></span><span class="line"><span class="ln">11</span><span class="cl"><span class="k">echo</span> Built <span class="nv">!COUNT!</span> projects.
+</span></span><span class="line"><span class="ln">12</span><span class="cl"><span class="k">exit</span> /b 0
+</span></span><span class="line"><span class="ln">13</span><span class="cl">
+</span></span><span class="line"><span class="ln">14</span><span class="cl"><span class="p">:</span><span class="nl">failed</span>
+</span></span><span class="line"><span class="ln">15</span><span class="cl"><span class="k">echo</span> Failed with <span class="nv">%ERRORLEVEL%</span> <span class="mi">1</span><span class="p">&gt;&amp;</span><span class="mi">2</span>
+</span></span><span class="line"><span class="ln">16</span><span class="cl"><span class="k">exit</span> /b 1
+</span></span></code></pre>
+</body>
+</html>
