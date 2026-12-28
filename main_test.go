@@ -209,6 +209,12 @@ func TestDetectAssembly(t *testing.T) {
 		{"x86", "section .text\n_start:\n\tmov eax, 1\n\txor ebx, ebx\n\tint 0x80\n", "x86 Assembly"},
 		{"x86-64", "main:\tpush rbp\n\tlea rdi, [rel msg]\n\tcall puts\n", "x86 Assembly"},
 		{"DOS", "\tMOV AX, @DATA\n\tMOV DS, AX\n", "x86 Assembly"},
+		{"x86 listing", "166a:0d66  55             PUSH BP\n166a:0d67  0bc0           OR AX,AX\n", "x86 Assembly"},
+		{"Z80 interrupt register", "\tld i, a\n", "Z80 Assembly"},
+		{"x86 listing with separate bytes", "  401000:\t8b ec                \tmov    ebp,esp\n", "x86 Assembly"},
+		{"Z80 listing", "8000  21 00 40    ld hl, 4000h\n8003  c9          ret\n", "Z80 Assembly"},
+		{"CHIP-8", "start:\tld v0, $20\n\tld i, $203\n\tld [i], v0\n\tdrw v0, v1, 5\n", "CHIP-8 Assembly"},
+		{"Z80 with a label like a CHIP-8 register", "\tld a, (v1)\n\tld b, v2\n\tand v1\n", "Z80 Assembly"},
 		{"6502", "\tlda #$00\n\tsta $d020\n\trts\n", "Assembly"},
 		{"AVR", "\tldi r16, 0xff\n\tout DDRB, r16\n\tld r17, X+\n\tpush r16\n", "Assembly"},
 		{"68000", "\tmove.l d0, a1\n\tlea table(pc), a0\n\trts\n", "Assembly"},
@@ -217,9 +223,28 @@ func TestDetectAssembly(t *testing.T) {
 		{"string", "\tdb \"add ax to bx\"\n", "Assembly"},
 		{"empty", "", "Assembly"},
 	} {
-		if got := detectAssembly(test.src).name; got != test.want {
+		if got := detectAssembly("", test.src).name; got != test.want {
 			t.Errorf("%s is detected as %s, want %s", test.name, got, test.want)
 		}
+	}
+}
+
+func TestDetectConfig(t *testing.T) {
+	for _, test := range []struct{ name, src, title, code string }{
+		{"a.toml", "[a]\nb = true\n", "TOML, 2 lines, a.toml", `<span class="kc">true</span>`},
+		{"a.TOML", "[a]\nb = true\n", "TOML, 2 lines, a.TOML", `<span class="kc">true</span>`},
+		{"a.cfg", "; text\n[a]\nb = c d\n", "INI, 3 lines, a.cfg", `<span class="c1">; text</span>`},
+		{"a.config", "\n<a b=\"c\"/>\n", "XML, 2 lines, a.config", `<span class="na">b=</span>`},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			p := render(t, writeFile(t, test.name, test.src), "public.toml")
+			if p.Title != test.title {
+				t.Errorf("title is %q, want %q", p.Title, test.title)
+			}
+			if !strings.Contains(string(p.Data), test.code) {
+				t.Errorf("preview doesn't contain %s", test.code)
+			}
+		})
 	}
 }
 
@@ -233,6 +258,11 @@ func TestAssemblyTokens(t *testing.T) {
 		{z80, "jp nz, printloop", []string{"k:jp", "k:nz", "p:,"}},
 		{x86, "mov eax, csum", []string{"nf:mov", "nb:eax", "p:,", "nv:csum"}},
 		{x86, "cpuid", []string{"nf:cpuid"}},
+		{
+			language{lexer: x86.lexer, listing: true},
+			"166a:0da9  4a  DEC DX\n166a:0daa  41 42  DB 'AB'",
+			[]string{"c:166a:0da9  4a  ", "nf:DEC", "nb:DX", "c:166a:0daa  41 42  ", "kd:DB", "s:'AB'"},
+		},
 		{language{}, `lda #';' ; load`, []string{"c1:; load"}},
 		{language{}, `db "a;b" ; text`, []string{"c1:; text"}},
 	} {

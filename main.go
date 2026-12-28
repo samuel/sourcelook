@@ -42,7 +42,7 @@ var languages = map[string]language{
 	"com.microsoft.hlsl":     {name: "HLSL", lexer: "HLSL"},
 	"org.lua.lua":            {name: "Lua", lexer: "Lua"},
 	"public.protobuf-source": {name: "Protocol Buffers", lexer: "Protocol Buffer"},
-	"public.toml":            {name: "TOML", lexer: "TOML"},
+	"public.toml":            {name: "TOML", detect: detectConfig},
 }
 
 var (

@@ -15,8 +15,8 @@ doesn't preview itself:
 Files that macOS already previews, such as C, Python, and Swift, keep their built-in preview.
 
 - Previews follow light and dark mode.
-- `.asm` files are highlighted as Z80 or x86 if the instructions clearly match one of them. Otherwise only the
-  comments are.
+- `.asm` files are highlighted as Z80 or x86 if the instructions clearly match one of them. This includes
+  disassembly listings with addresses and machine code. Otherwise only the comments are highlighted.
 - Files over 512 KB, and files that take more than 2 seconds to highlight, are shown as plain text. Only the
   first 2 MB of a file is shown.
 - Text can't be selected, because Quick Look doesn't allow it.

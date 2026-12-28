@@ -51,7 +51,7 @@ func preview(ctx context.Context, req *quicklook.Request) (quicklook.Preview, er
 	}
 	lang := languages[req.ContentType]
 	if lang.detect != nil {
-		lang = lang.detect(src.text)
+		lang = lang.detect(req.Path, src.text)
 	}
 	code, err := highlight(ctx, lang, src.text)
 	if err != nil {
